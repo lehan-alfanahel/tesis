@@ -1,0 +1,3971 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aplikasi Pengumpulan Data Penelitian Tesis: Ekosistem Digital Pembelajaran Guru di Sekolah Dasar — SD Muhammadiyah Pringsewu | Solehan (UMPRI)" />
+  <meta name="theme-color" content="#073B70" />
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23073B70'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23F58220'/%3E%3C/svg%3E" />
+  <title>Instrumen Penelitian Tesis — Solehan | UMPRI</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            umpri: {
+              navy: '#073B70',
+              navyDark: '#05294F',
+              navyLight: '#0D5299',
+              orange: '#F58220',
+              orangeDark: '#D96B0E',
+              orangeLight: '#FFF3E8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Export Libraries: docx (Word .docx) & jsPDF + AutoTable (PDF) -->
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+  <style>
+    button, a, label[for], [role="button"], .clickable {
+      cursor: pointer;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-[#F4F6F9] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-[#F58220]/20 selection:text-[#073B70]">
+
+  <!-- ===================================================================== -->
+  <!-- FIXED TOP HEADER (TRANSPARENT LOGO WITHOUT CIRCLE FRAME)              -->
+  <!-- ===================================================================== -->
+  <header id="app-header" class="fixed top-0 left-0 right-0 z-40 bg-[#073B70] text-white shadow-md border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+      <!-- Left: UMPRI Logo (Transparent, No Circle Border, Larger) + Title -->
+      <div onclick="navigateTo('beranda')" role="button" tabindex="0" class="flex items-center gap-3.5 cursor-pointer group min-w-0">
+        <div id="header-logo-slot" class="w-12 h-12 sm:w-[54px] sm:h-[54px] shrink-0 flex items-center justify-center bg-transparent transition-transform duration-150 group-hover:scale-105"></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#F58220] text-white leading-none">Tesis UMPRI</span>
+            <span id="sync-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] text-sky-200 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="sync-badge-text">Tersimpan</span>
+            </span>
+          </div>
+          <h1 id="header-page-title" class="text-sm sm:text-base font-bold truncate leading-tight mt-0.5">
+            Ekosistem Digital Pembelajaran
+          </h1>
+        </div>
+      </div>
+
+      <!-- Right: Admin Portal Quick Access -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="header-admin-btn"
+          onclick="handleAdminNav()"
+          class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 active:scale-[0.98] text-white border border-white/15 transition"
+          title="Portal Pengelolaan Admin"
+        >
+          <svg class="w-4 h-4 text-[#F58220]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="header-admin-label">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT VIEWPORT + INTEGRATED FOOTER                             -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 pt-20 sm:pt-[84px] pb-28 px-4 sm:px-6 max-w-5xl mx-auto w-full flex flex-col justify-between">
+    <div id="app-content" class="w-full"></div>
+
+    <!-- Integrated Footer (Part of page flow, never covers content/nav) -->
+    <footer class="mt-12 pt-6 pb-4 border-t border-slate-200/80 text-center">
+      <p class="text-xs sm:text-sm font-medium text-slate-500">
+        Copyright 2026 - Solehan 2025408408085.
+      </p>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FIXED BOTTOM NAVIGATION BAR (MOBILE & DESKTOP)                        -->
+  <!-- ===================================================================== -->
+  <nav id="bottom-nav" aria-label="Menu Navigasi Utama" class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(7,59,112,0.06)]">
+    <div class="max-w-xl mx-auto px-2 h-16 grid grid-cols-4 items-center">
+      <button
+        data-nav="beranda"
+        onclick="navigateTo('beranda')"
+        class="nav-item cursor-pointer relative h-full flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#073B70] active:scale-95 transition"
+      >
+        <span class="nav-indicator absolute top-0 left-1/2 -translate-x-1/2 w-10 h-1 rounded-b-full bg-transparent transition-colors"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span class="text-[11px] font-semibold tracking-tight">Beranda</span>
+      </button>
+
+      <button
+        data-nav="isi-data"
+        onclick="navigateTo('isi-data')"
+        class="nav-item cursor-pointer relative h-full flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#073B70] active:scale-95 transition"
+      >
+        <span class="nav-indicator absolute top-0 left-1/2 -translate-x-1/2 w-10 h-1 rounded-b-full bg-transparent transition-colors"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span class="text-[11px] font-semibold tracking-tight">Isi Data</span>
+      </button>
+
+      <button
+        data-nav="panduan"
+        onclick="navigateTo('panduan')"
+        class="nav-item cursor-pointer relative h-full flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#073B70] active:scale-95 transition"
+      >
+        <span class="nav-indicator absolute top-0 left-1/2 -translate-x-1/2 w-10 h-1 rounded-b-full bg-transparent transition-colors"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span class="text-[11px] font-semibold tracking-tight">Panduan</span>
+      </button>
+
+      <button
+        data-nav="informasi"
+        onclick="navigateTo('informasi')"
+        class="nav-item cursor-pointer relative h-full flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#073B70] active:scale-95 transition"
+      >
+        <span class="nav-indicator absolute top-0 left-1/2 -translate-x-1/2 w-10 h-1 rounded-b-full bg-transparent transition-colors"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[11px] font-semibold tracking-tight">Informasi</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION & CUSTOM MODALS (NO BROWSER ALERT/CONFIRM)         -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-start gap-3.5">
+        <div id="confirm-icon-wrap" class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="confirm-title" class="text-base font-bold text-slate-900">Konfirmasi Tindakan</h3>
+          <p id="confirm-message" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="confirm-cancel-btn" class="cursor-pointer px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Batal
+        </button>
+        <button id="confirm-ok-btn" class="cursor-pointer px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Media & PDF Preview Modal -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#073B70] text-white flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="preview-modal-title" class="text-sm sm:text-base font-bold truncate">Pratinjau Lampiran</h3>
+          <p id="preview-modal-subtitle" class="text-xs text-sky-200 truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="preview-download-btn" class="cursor-pointer px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F58220] hover:bg-[#D96B0E] text-white transition">
+            Unduh File
+          </button>
+          <button onclick="closePreviewModal()" class="cursor-pointer p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition" title="Tutup">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="preview-modal-body" class="flex-1 overflow-auto p-4 bg-slate-100 flex items-center justify-center min-h-[300px]"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE OPTIONAL SYNC BRIDGE (RULE 1, 2, 3 COMPLIANT)                -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    window.__cloudSync = {
+      enabled: false,
+      user: null,
+      db: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'umpri-tesis-solehan-2026',
+      async saveRecord(docKey, payload) {
+        if (!this.enabled || !this.user || !this.db) return;
+        try {
+          const ref = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'thesis_records', docKey);
+          await setDoc(ref, {
+            ...payload,
+            updatedAt: new Date().toISOString(),
+            updatedBy: this.user.uid
+          });
+        } catch (err) {
+          console.warn('Cloud sync deferred:', err);
+        }
+      }
+    };
+
+    async function initCloudBridge() {
+      if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+      try {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let cred;
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          cred = await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          cred = await signInAnonymously(auth);
+        }
+        if (!cred || !cred.user) return;
+
+        window.__cloudSync.enabled = true;
+        window.__cloudSync.user = cred.user;
+        window.__cloudSync.db = db;
+
+        const colRef = collection(db, 'artifacts', window.__cloudSync.appId, 'public', 'data', 'thesis_records');
+        onSnapshot(
+          colRef,
+          (snapshot) => {
+            if (window.__onRemoteRecordsUpdate) {
+              const updates = {};
+              snapshot.forEach((docSnap) => {
+                updates[docSnap.id] = docSnap.data();
+              });
+              window.__onRemoteRecordsUpdate(updates);
+            }
+          },
+          (error) => {
+            console.warn('Snapshot listener error:', error);
+          }
+        );
+      } catch (e) {
+        console.warn('Running in offline/IndexedDB mode:', e);
+      }
+    }
+
+    initCloudBridge();
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION LOGIC & EXACT RESEARCH INSTRUMENTS                   -->
+  <!-- ===================================================================== -->
+  <script>
+    /*************************************************************************
+     * 1. OFFICIAL UMPRI EMBLEM (CUSTOMIZABLE IN ADMIN + BUILT-IN VECTOR SVG)
+     *************************************************************************/
+    function getDefaultUmpriSvgMarkup(sizeClass = 'w-24 h-24') {
+      return `
+        <svg viewBox="0 0 240 240" class="${sizeClass} select-none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Universitas Muhammadiyah Pringsewu">
+          <defs>
+            <path id="umpriTopArc" d="M 38,136 A 84,84 0 1,1 202,136" fill="none" />
+            <path id="umpriMidBottomArc" d="M 62,168 A 76,76 0 0,0 178,168" fill="none" />
+            <path id="umpriLowBottomArc" d="M 52,188 A 92,92 0 0,0 188,188" fill="none" />
+          </defs>
+          <path d="M120 6 C135 20, 156 22, 173 27 C184 44, 199 58, 214 70 C215 90, 224 108, 232 124 C223 142, 220 162, 214 180 C197 190, 184 205, 172 219 C153 218, 136 225, 120 234 C104 225, 87 218, 68 219 C56 205, 43 190, 26 180 C20 162, 17 142, 8 124 C16 108, 25 90, 26 70 C41 58, 56 44, 67 27 C84 22, 105 20, 120 6 Z"
+                fill="#E84C22" stroke="#991B1B" stroke-width="2"/>
+          <path d="M120 14 C134 27, 153 29, 169 34 C179 50, 193 63, 207 74 C208 92, 216 109, 224 124 C215 140, 212 159, 207 175 C191 185, 179 199, 168 212 C150 211, 135 217, 120 226 C105 217, 90 211, 72 212 C61 199, 49 185, 33 175 C28 159, 25 140, 16 124 C24 109, 32 92, 33 74 C47 63, 61 50, 71 34 C87 29, 106 27, 120 14 Z"
+                fill="#FFFFFF"/>
+          <path d="M120 19 C133 31, 151 33, 166 38 C176 53, 189 65, 202 76 C203 93, 211 109, 218 124 C210 139, 207 157, 202 172 C187 181, 176 194, 165 207 C148 206, 134 212, 120 220 C106 212, 92 206, 75 207 C64 194, 53 181, 38 172 C33 157, 30 139, 22 124 C29 109, 37 93, 38 76 C51 65, 64 53, 74 38 C89 33, 107 31, 120 19 Z"
+                fill="#17145E"/>
+          <path d="M120 24 C132 35, 149 37, 163 42 C172 56, 185 68, 197 78 C198 94, 206 109, 213 124 C205 138, 202 155, 197 169 C183 178, 172 190, 162 202 C146 201, 133 207, 120 214 C107 207, 94 201, 78 202 C68 190, 57 178, 43 169 C38 155, 35 138, 27 124 C34 109, 42 94, 43 78 C55 68, 68 56, 77 42 C91 37, 108 35, 120 24 Z"
+                fill="#0095EB"/>
+          <text font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#FDE047" stroke="#0F172A" stroke-width="0.6" letter-spacing="0.6">
+            <textPath href="#umpriTopArc" startOffset="50%" text-anchor="middle">
+              UNIVERSITAS MUHAMMADIYAH PRINGSEWU
+            </textPath>
+          </text>
+          <g transform="translate(120,114)">
+            <g fill="#FFFFFF">
+              <polygon points="0,-46 3,-24 -3,-24" />
+              <polygon points="0,-46 3,-24 -3,-24" transform="rotate(30)" />
+              <polygon points="0,-46 3,-24 -3,-24" transform="rotate(60)" />
+              <polygon points="0,-46 3,-24 -3,-24" transform="rotate(90)" />
+              <polygon points="0,-46 3,-24 -3,-24" transform="rotate(120)" />
+              <polygon points="0,-46 3,-24 -3,-24" transform="rotate(150)" />
+              <polygon points="0,-46 3,-24 -3,-24" transform="rotate(180)" />
+              <polygon points="0,-46 3,-24 -3,-24" transform="rotate(210)" />
+              <polygon points="0,-46 3,-24 -3,-24" transform="rotate(240)" />
+              <polygon points="0,-46 3,-24 -3,-24" transform="rotate(270)" />
+              <polygon points="0,-46 3,-24 -3,-24" transform="rotate(300)" />
+              <polygon points="0,-46 3,-24 -3,-24" transform="rotate(330)" />
+            </g>
+            <circle cx="0" cy="0" r="22" fill="#0E8A44" stroke="#FFFFFF" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="15.5" fill="none" stroke="#FFFFFF" stroke-width="0.8" stroke-dasharray="2 1.5" />
+            <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="serif">محمدية</text>
+          </g>
+          <g fill="#FACC15" stroke="#1E293B" stroke-width="0.8">
+            <path d="M136 164 Q80 145 78 72" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+            <ellipse cx="77" cy="74" rx="4" ry="8" transform="rotate(-20 77 74)"/>
+            <ellipse cx="72" cy="86" rx="4" ry="8" transform="rotate(-30 72 86)"/>
+            <ellipse cx="83" cy="86" rx="4" ry="8" transform="rotate(15 83 86)"/>
+            <ellipse cx="70" cy="100" rx="4" ry="8" transform="rotate(-35 70 100)"/>
+            <ellipse cx="82" cy="100" rx="4" ry="8" transform="rotate(10 82 100)"/>
+            <ellipse cx="71" cy="114" rx="4" ry="8" transform="rotate(-40 71 114)"/>
+            <ellipse cx="84" cy="113" rx="4" ry="8" transform="rotate(5 84 113)"/>
+            <ellipse cx="75" cy="128" rx="4" ry="8" transform="rotate(-45 75 128)"/>
+            <ellipse cx="88" cy="126" rx="4" ry="8" transform="rotate(0 88 126)"/>
+            <ellipse cx="82" cy="141" rx="4" ry="8" transform="rotate(-55 82 141)"/>
+            <ellipse cx="95" cy="138" rx="4" ry="8" transform="rotate(-10 95 138)"/>
+          </g>
+          <g>
+            <path d="M104 164 Q160 145 162 72" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+            <g transform="translate(158,72)">
+              <circle cx="0" cy="-3" r="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="0.7"/>
+              <path d="M-6 0 L0 6 L6 0 Z" fill="#15803D"/>
+            </g>
+            <g transform="translate(165,86)">
+              <circle cx="0" cy="-3" r="5.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="0.7"/>
+              <path d="M-6 0 L0 6 L6 0 Z" fill="#15803D"/>
+            </g>
+            <g transform="translate(167,102)">
+              <circle cx="0" cy="-3" r="5.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="0.7"/>
+              <path d="M-6 0 L0 6 L6 0 Z" fill="#15803D"/>
+            </g>
+            <g transform="translate(165,118)">
+              <circle cx="0" cy="-3" r="5.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="0.7"/>
+              <path d="M-6 0 L0 6 L6 0 Z" fill="#15803D"/>
+            </g>
+            <g transform="translate(159,133)">
+              <circle cx="0" cy="-3" r="5.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="0.7"/>
+              <path d="M-6 0 L0 6 L6 0 Z" fill="#15803D"/>
+            </g>
+            <g transform="translate(149,146)">
+              <circle cx="0" cy="-3" r="5.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="0.7"/>
+              <path d="M-6 0 L0 6 L6 0 Z" fill="#15803D"/>
+            </g>
+          </g>
+          <g transform="translate(66,158)">
+            <circle cx="0" cy="0" r="6" fill="#FACC15" stroke="#1E293B" stroke-width="0.8"/>
+            <circle cx="0" cy="0" r="2.5" fill="#4C1D95"/>
+          </g>
+          <g transform="translate(174,158)">
+            <circle cx="0" cy="0" r="6" fill="#FACC15" stroke="#1E293B" stroke-width="0.8"/>
+            <circle cx="0" cy="0" r="2.5" fill="#4C1D95"/>
+          </g>
+          <text font-family="Inter, Arial, sans-serif" font-size="18" font-weight="900" fill="#FDE047" stroke="#0F172A" stroke-width="0.9" letter-spacing="1.5">
+            <textPath href="#umpriMidBottomArc" startOffset="50%" text-anchor="middle">
+              UMPRI
+            </textPath>
+          </text>
+          <text font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#FDE047" stroke="#0F172A" stroke-width="0.6" letter-spacing="2">
+            <textPath href="#umpriLowBottomArc" startOffset="50%" text-anchor="middle">
+              LAMPUNG
+            </textPath>
+          </text>
+        </svg>
+      `;
+    }
+
+    function getUmpriLogoSVG(sizeClass = 'w-24 h-24', extraImgClass = '') {
+      if (typeof appState !== 'undefined' && appState.customLogo) {
+        return `
+          <img
+            src="${appState.customLogo}"
+            alt="Logo Universitas Muhammadiyah Pringsewu"
+            onerror="this.onerror=null; this.outerHTML=getDefaultUmpriSvgMarkup('${sizeClass}');"
+            class="${sizeClass} ${extraImgClass} object-contain select-none bg-transparent"
+          />
+        `;
+      }
+      return getDefaultUmpriSvgMarkup(sizeClass);
+    }
+
+    function updateBrowserFavicon() {
+      const link = document.getElementById('dynamic-favicon');
+      if (!link) return;
+      if (typeof appState !== 'undefined' && appState.customLogo) {
+        link.href = appState.customLogo;
+      } else {
+        link.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23073B70'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23F58220'/%3E%3C/svg%3E";
+      }
+    }
+
+    /*************************************************************************
+     * 2. EXACT RESEARCH INSTRUMENT DEFINITIONS (DO NOT ALTER TEXT)
+     *************************************************************************/
+    const RESEARCH_META = {
+      title: 'EKOSISTEM DIGITAL PEMBELAJARAN GURU DI SEKOLAH DASAR',
+      location: 'SD Muhammadiyah Pringsewu',
+      researcher: 'Solehan',
+      nim: '2025408408085',
+      program: 'Magister Administrasi Pendidikan',
+      university: 'Universitas Muhammadiyah Pringsewu',
+      year: '2026'
+    };
+
+    const COMPONENTS_LIST = [
+      'Infrastruktur dan Perangkat Digital',
+      'Sumber dan Media Digital',
+      'Guru dalam Penggunaan Teknologi Digital',
+      'Dukungan Sekolah terhadap Pembelajaran Digital'
+    ];
+
+    const INFORMANTS = {
+      KS: {
+        code: 'KS',
+        label: 'Kepala Sekolah',
+        shortLabel: 'Kepala Sekolah (KS)',
+        role: 'Kepala Sekolah',
+        docCode: 'D-KS',
+        hasInterview: true,
+        hasDocumentation: true,
+        hasObservation: false,
+        description: 'Wawancara (14 pertanyaan) dan Dokumentasi (18 indikator). Tidak ada observasi.'
+      },
+      G4: {
+        code: 'G4',
+        label: 'Guru Kelas IV',
+        shortLabel: 'Guru Kelas IV (G4)',
+        role: 'Guru Kelas IV',
+        docCode: 'D-G4',
+        obsCode: 'O-G4',
+        hasInterview: true,
+        hasDocumentation: true,
+        hasObservation: true,
+        description: 'Wawancara (13 pertanyaan), Dokumentasi (18 indikator), dan Observasi (11 indikator).'
+      },
+      G5: {
+        code: 'G5',
+        label: 'Guru Kelas V',
+        shortLabel: 'Guru Kelas V (G5)',
+        role: 'Guru Kelas V',
+        docCode: 'D-G5',
+        obsCode: 'O-G5',
+        hasInterview: true,
+        hasDocumentation: true,
+        hasObservation: true,
+        description: 'Wawancara (13 pertanyaan), Dokumentasi (18 indikator), dan Observasi (11 indikator).'
+      },
+      G6: {
+        code: 'G6',
+        label: 'Guru Kelas VI',
+        shortLabel: 'Guru Kelas VI (G6)',
+        role: 'Guru Kelas VI',
+        docCode: 'D-G6',
+        obsCode: 'O-G6',
+        hasInterview: true,
+        hasDocumentation: true,
+        hasObservation: true,
+        description: 'Wawancara (13 pertanyaan), Dokumentasi (18 indikator), dan Observasi (11 indikator).'
+      },
+      'D-S': {
+        code: 'D-S',
+        label: 'Sekolah (Dokumentasi Sekolah)',
+        shortLabel: 'Sekolah (D-S)',
+        role: 'Dokumentasi Sekolah',
+        docCode: 'D-S',
+        hasInterview: false,
+        hasDocumentation: true,
+        hasObservation: false,
+        description: 'Dokumentasi kelembagaan sekolah (18 indikator).'
+      }
+    };
+
+    // BAGIAN I: INSTRUMEN WAWANCARA KEPALA SEKOLAH (KS) — 14 PERTANYAAN ASLI
+    const INTERVIEW_KS_QUESTIONS = [
+      {
+        no: 1,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Ketersediaan perangkat digital.',
+        question: 'Perangkat digital apa saja yang tersedia di sekolah untuk mendukung pembelajaran guru?'
+      },
+      {
+        no: 2,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Ketersediaan perangkat digital.',
+        question: 'Bagaimana kondisi perangkat digital yang tersedia di sekolah saat ini?'
+      },
+      {
+        no: 3,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Akses dan pengaturan penggunaan perangkat digital.',
+        question: 'Bagaimana pengaturan dan kemudahan akses guru dalam menggunakan perangkat digital tersebut untuk pembelajaran?'
+      },
+      {
+        no: 4,
+        component: 'Sumber dan Media Digital',
+        indicator: 'Ketersediaan sumber dan media digital.',
+        question: 'Sumber dan media digital apa saja yang tersedia atau dapat dimanfaatkan guru dalam pembelajaran?'
+      },
+      {
+        no: 5,
+        component: 'Sumber dan Media Digital',
+        indicator: 'Pemanfaatan sumber dan media digital oleh guru.',
+        question: 'Bagaimana pemanfaatan sumber dan media digital tersebut oleh guru dalam kegiatan pembelajaran?'
+      },
+      {
+        no: 6,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Perencanaan Pembelajaran.',
+        question: 'Bagaimana guru memanfaatkan teknologi digital dalam merencanakan pembelajaran?'
+      },
+      {
+        no: 7,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Pemanfaatan sumber dan media digital.',
+        question: 'Bagaimana guru memanfaatkan sumber dan media digital dalam pembelajaran?'
+      },
+      {
+        no: 8,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Pelaksanaan pembelajaran.',
+        question: 'Bagaimana guru menggunakan teknologi digital dalam pelaksanaan pembelajaran di kelas?'
+      },
+      {
+        no: 9,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Interaksi guru dengan murid.',
+        question: 'Bagaimana teknologi digital dimanfaatkan guru dalam berinteraksi dengan murid?'
+      },
+      {
+        no: 10,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Asesmen digital.',
+        question: 'Bagaimana guru memanfaatkan teknologi digital dalam melakukan asesmen pembelajaran?'
+      },
+      {
+        no: 11,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Arahan sekolah.',
+        question: 'Arahan apa yang diberikan sekolah kepada guru terkait pemanfaatan teknologi digital dalam pembelajaran?'
+      },
+      {
+        no: 12,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Pendampingan kepada guru.',
+        question: 'Bagaimana bentuk pendampingan yang diberikan sekolah kepada guru?'
+      },
+      {
+        no: 13,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Pemantauan pemanfaatan teknologi digital.',
+        question: 'Bagaimana sekolah memantau pemanfaatan teknologi digital dalam pembelajaran?'
+      },
+      {
+        no: 14,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Tindak lanjut terhadap kendala.',
+        question: 'Bagaimana sekolah menindaklanjuti kendala yang dihadapi guru?'
+      }
+    ];
+
+    // BAGIAN II: INSTRUMEN WAWANCARA GURU KELAS (G4, G5, G6) — 13 PERTANYAAN ASLI
+    const INTERVIEW_TEACHER_QUESTIONS = [
+      {
+        no: 1,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Ketersediaan perangkat digital.',
+        question: 'Perangkat digital apa saja yang tersedia dan biasa Bapak / Ibu gunakan dalam pembelajaran?'
+      },
+      {
+        no: 2,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Kondisi perangkat digital.',
+        question: 'Bagaimana kondisi perangkat digital yang Bapak / Ibu gunakan?'
+      },
+      {
+        no: 3,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Kemudahan akses perangkat digital.',
+        question: 'Bagaimana kemudahan Bapak/Ibu dalam mengakses dan menggunakan perangkat digital tersebut untuk pembelajaran?'
+      },
+      {
+        no: 4,
+        component: 'Sumber dan Media Digital',
+        indicator: 'Pemilihan sumber dan media digital.',
+        question: 'Bagaimana Bapak / Ibu memilih sumber dan media digital yang sesuai dengan materi dan kebutuhan murid?'
+      },
+      {
+        no: 5,
+        component: 'Sumber dan Media Digital',
+        indicator: 'Pemanfaatan sumber dan media digital.',
+        question: 'Bagaimana Bapak / Ibu memanfaatkan sumber dan media digital tersebut dalam kegiatan pembelajaran?'
+      },
+      {
+        no: 6,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Perencanaan pembelajaran.',
+        question: 'Bagaimana Bapak / Ibu memanfaatkan teknologi digital dalam merencanakan pembelajaran?'
+      },
+      {
+        no: 7,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Pemanfaatan sumber dan media digital.',
+        question: 'Bagaimana Bapak/Ibu menggunakan sumber dan media digital dalam pembelajaran?'
+      },
+      {
+        no: 8,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Pelaksanaan pembelajaran.',
+        question: 'Bagaimana Bapak / Ibu menggunakan teknologi digital saat melaksanakan pembelajaran di kelas?'
+      },
+      {
+        no: 9,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Interaksi guru dengan murid.',
+        question: 'Bagaimana Bapak/Ibu memanfaatkan teknologi digital untuk berinteraksi dengan murid?'
+      },
+      {
+        no: 10,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Asesmen digital.',
+        question: 'Bagaimana Bapak/Ibu menggunakan teknologi digital dalam memberikan tugas, melakukan penilaian, atau memberikan umpan balik kepada murid?'
+      },
+      {
+        no: 11,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Dukungan sekolah.',
+        question: 'Dukungan apa yang Bapak / Ibu terima dari sekolah untuk memanfaatkan teknologi digital dalam pembelajaran?'
+      },
+      {
+        no: 12,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Pendampingan penggunaan teknologi digital.',
+        question: 'Bagaimana pendampingan yang Bapak/Ibu terima ketika menggunakan teknologi digital?'
+      },
+      {
+        no: 13,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Kendala penggunaan teknologi digital.',
+        question: 'Kendala apa yang Bapak / Ibu hadapi dalam menggunakan teknologi digital untuk pembelajaran?'
+      }
+    ];
+
+    // BAGIAN III: INSTRUMEN OBSERVASI PRAKTIK PEMBELAJARAN GURU — 11 INDIKATOR ASLI
+    const OBSERVATION_INDICATORS = [
+      {
+        no: 1,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Ketersediaan perangkat digital yang digunakan atau disiapkan untuk pembelajaran.'
+      },
+      {
+        no: 2,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Kondisi perangkat digital yang digunakan atau disiapkan untuk pembelajaran.'
+      },
+      {
+        no: 3,
+        component: 'Sumber dan Media Digital',
+        indicator: 'Penggunaan sumber belajar digital yang berkaitan dengan materi pembelajaran.'
+      },
+      {
+        no: 4,
+        component: 'Sumber dan Media Digital',
+        indicator: 'Penggunaan media digital yang berkaitan dengan materi pembelajaran.'
+      },
+      {
+        no: 5,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Bukti persiapan atau perencanaan pembelajaran yang berkaitan dengan penggunaan teknologi digital, apabila digunakan.'
+      },
+      {
+        no: 6,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Pemanfaatan teknologi digital dalam pelaksanaan kegiatan pembelajaran, apabila digunakan.'
+      },
+      {
+        no: 7,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Pemanfaatan teknologi digital dalam interaksi guru dengan murid, apabila digunakan.'
+      },
+      {
+        no: 8,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Pemanfaatan teknologi digital dalam pemberian tugas kepada murid, apabila digunakan.'
+      },
+      {
+        no: 9,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Pemanfaatan teknologi digital dalam penilaian hasil belajar murid, apabila digunakan.'
+      },
+      {
+        no: 10,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Pemanfaatan teknologi digital dalam pemberian umpan balik kepada murid, apabila digunakan.'
+      },
+      {
+        no: 11,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Adanya dukungan sekolah yang dapat diamati secara langsung dalam kegiatan pembelajaran, seperti pengaturan akses perangkat atau bantuan teknis kepada guru, apabila ditemukan.'
+      }
+    ];
+
+    // BAGIAN IV: INSTRUMEN DOKUMENTASI PENELITIAN — 18 INDIKATOR ASLI
+    const DOCUMENTATION_INDICATORS = [
+      {
+        no: 1,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Dokumen inventaris perangkat digital sekolah.'
+      },
+      {
+        no: 2,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Bukti atau dokumen kondisi perangkat digital sekolah.'
+      },
+      {
+        no: 3,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Dokumen jadwal atau pengaturan penggunaan perangkat digital.'
+      },
+      {
+        no: 4,
+        component: 'Infrastruktur dan Perangkat Digital',
+        indicator: 'Bukti atau dokumen pemeliharaan perangkat digital, apabila tersedia.'
+      },
+      {
+        no: 5,
+        component: 'Sumber dan Media Digital',
+        indicator: 'Contoh sumber belajar digital yang digunakan guru dalam pembelajaran, seperti bahan atau tautan pembelajaran.'
+      },
+      {
+        no: 6,
+        component: 'Sumber dan Media Digital',
+        indicator: 'Contoh media digital yang digunakan guru dalam pembelajaran, seperti presentasi, gambar, atau video.'
+      },
+      {
+        no: 7,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Dokumen perencanaan pembelajaran, seperti modul ajar atau rencana pembelajaran yang berkaitan dengan penggunaan teknologi digital.'
+      },
+      {
+        no: 8,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Bukti pelaksanaan pembelajaran yang memanfaatkan teknologi digital, apabila digunakan.'
+      },
+      {
+        no: 9,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Bukti interaksi guru dengan murid melalui media atau teknologi digital, apabila digunakan.'
+      },
+      {
+        no: 10,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Bukti pemberian tugas secara digital kepada murid, apabila digunakan.'
+      },
+      {
+        no: 11,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Dokumen atau bukti hasil asesmen digital murid, apabila digunakan.'
+      },
+      {
+        no: 12,
+        component: 'Guru dalam Penggunaan Teknologi Digital',
+        indicator: 'Bukti pemberian umpan balik kepada murid melalui teknologi digital, apabila tersedia.'
+      },
+      {
+        no: 13,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Dokumen arahan atau kebijakan sekolah terkait pemanfaatan teknologi digital dalam pembelajaran.'
+      },
+      {
+        no: 14,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Catatan atau dokumen kegiatan koordinasi terkait pembelajaran digital.'
+      },
+      {
+        no: 15,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Dokumen atau bukti kegiatan pendampingan kepada guru dalam penggunaan teknologi digital.'
+      },
+      {
+        no: 16,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Dokumen atau bukti pemantauan pemanfaatan teknologi digital dalam pembelajaran.'
+      },
+      {
+        no: 17,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Dokumen atau bukti evaluasi pemanfaatan teknologi digital dalam pembelajaran.'
+      },
+      {
+        no: 18,
+        component: 'Dukungan Sekolah terhadap Pembelajaran Digital',
+        indicator: 'Dokumen tindak lanjut terhadap kendala pemanfaatan teknologi digital dalam pembelajaran.'
+      }
+    ];
+
+    /*************************************************************************
+     * 3. PERSISTENT STORAGE (INDEXEDDB + LOCALSTORAGE FALLBACK)
+     *************************************************************************/
+    const DB_NAME = 'UmpriTesisSolehanDB';
+    const DB_VERSION = 1;
+    const STORE_RECORDS = 'records';
+    const STORE_FILES = 'files';
+    const ADMIN_PASSWORD_DEFAULT = 'umpri2026';
+
+    let idbInstance = null;
+
+    function openDatabase() {
+      return new Promise((resolve) => {
+        if (idbInstance) return resolve(idbInstance);
+        if (!window.indexedDB) return resolve(null);
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_RECORDS)) {
+            db.createObjectStore(STORE_RECORDS, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(STORE_FILES)) {
+            db.createObjectStore(STORE_FILES, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = (event) => {
+          idbInstance = event.target.result;
+          resolve(idbInstance);
+        };
+        request.onerror = () => resolve(null);
+      });
+    }
+
+    async function dbPut(storeName, value) {
+      const db = await openDatabase();
+      if (db) {
+        return new Promise((resolve) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).put(value);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      }
+      try {
+        localStorage.setItem(`${DB_NAME}_${storeName}_${value.id}`, JSON.stringify(value));
+      } catch (e) {}
+      return true;
+    }
+
+    async function dbDelete(storeName, id) {
+      const db = await openDatabase();
+      if (db) {
+        return new Promise((resolve) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).delete(id);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      }
+      try {
+        localStorage.removeItem(`${DB_NAME}_${storeName}_${id}`);
+      } catch (e) {}
+      return true;
+    }
+
+    async function dbGetAll(storeName) {
+      const db = await openDatabase();
+      if (db) {
+        return new Promise((resolve) => {
+          const tx = db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+      }
+      const items = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(`${DB_NAME}_${storeName}_`)) {
+          try {
+            items.push(JSON.parse(localStorage.getItem(k)));
+          } catch (e) {}
+        }
+      }
+      return items;
+    }
+
+    /*************************************************************************
+     * 4. APPLICATION STATE & DATA INITIALIZATION
+     *************************************************************************/
+    const appState = {
+      route: 'beranda', // 'beranda' | 'isi-data' | 'form' | 'panduan' | 'informasi' | 'admin-login' | 'admin'
+      selectedInformant: null, // 'KS' | 'G4' | 'G5' | 'G6' | 'D-S'
+      selectedType: null, // 'wawancara' | 'dokumentasi' | 'observasi'
+      formStep: 0, // 0 = Identitas, 1..4 = Komponen 1..4, 5 = Tinjauan
+      isAdminAuthenticated: sessionStorage.getItem('umpri_admin_auth') === 'true',
+      adminTab: 'dashboard', // 'dashboard' | 'informan' | 'galeri' | 'arsip' | 'ekspor'
+      adminSelectedInformant: 'KS',
+      galleryFilterInformant: 'ALL',
+      galleryFilterType: 'ALL',
+      archiveFilterInformant: 'ALL',
+      archiveFilterExt: 'ALL',
+      customLogo: localStorage.getItem('umpri_custom_logo') || null,
+      records: {},
+      files: {} // fileId -> { id, informant, dataType, indicatorNo, name, mimeType, size, ext, isImage, dataUrl, uploadedAt }
+    };
+
+    function createEmptyInterviewRecord(code) {
+      const inf = INFORMANTS[code];
+      const questions = code === 'KS' ? INTERVIEW_KS_QUESTIONS : INTERVIEW_TEACHER_QUESTIONS;
+      const answers = {};
+      questions.forEach(q => { answers[q.no] = ''; });
+      return {
+        id: `wawancara_${code}`,
+        type: 'wawancara',
+        informant: code,
+        completed: false,
+        updatedAt: null,
+        identity: {
+          kodeInforman: code,
+          namaInforman: '',
+          jabatan: inf ? inf.role : '',
+          tempatWawancara: '',
+          tanggalWawancara: '',
+          waktuMulai: '',
+          waktuSelesai: '',
+          namaPewawancara: 'Solehan'
+        },
+        answers,
+        catatanUmum: ''
+      };
+    }
+
+    function createEmptyDocumentationRecord(code) {
+      const docCode = code === 'D-S' ? 'D-S' : (INFORMANTS[code]?.docCode || `D-${code}`);
+      const kodeTerkaitLabel = code === 'D-S' ? 'Sekolah (D-S)' : code;
+      const items = {};
+      DOCUMENTATION_INDICATORS.forEach(ind => {
+        items[ind.no] = {
+          status: '', // '' | 'Ada' | 'Tidak Ada'
+          jenisNama: '',
+          sumberPeriode: '',
+          isiKeterangan: '',
+          fileIds: []
+        };
+      });
+      return {
+        id: `dokumentasi_${code}`,
+        type: 'dokumentasi',
+        informant: code,
+        docCode,
+        completed: false,
+        updatedAt: null,
+        identity: {
+          kodeTerkait: kodeTerkaitLabel,
+          tempatDokumentasi: 'SD Muhammadiyah Pringsewu',
+          hariTanggal: '',
+          namaPengumpulData: 'Solehan'
+        },
+        items
+      };
+    }
+
+    function createEmptyObservationRecord(code) {
+      const classMap = { G4: 'IV', G5: 'V', G6: 'VI' };
+      const items = {};
+      OBSERVATION_INDICATORS.forEach(ind => {
+        items[ind.no] = {
+          status: '', // '' | 'Ada' | 'Tidak Ada'
+          jenisNama: '',
+          sumberPeriode: '',
+          isiKeterangan: '',
+          fileIds: []
+        };
+      });
+      return {
+        id: `observasi_${code}`,
+        type: 'observasi',
+        informant: code,
+        obsCode: `O-${code}`,
+        completed: false,
+        updatedAt: null,
+        identity: {
+          kodeGuru: code,
+          namaGuru: '',
+          kelas: classMap[code] || '',
+          mataPelajaranMateri: '',
+          tempatObservasi: '',
+          hariTanggal: '',
+          waktuMulai: '',
+          waktuSelesai: ''
+        },
+        items
+      };
+    }
+
+    function ensureAllDefaultRecords() {
+      ['KS', 'G4', 'G5', 'G6'].forEach(code => {
+        if (!appState.records[`wawancara_${code}`]) {
+          appState.records[`wawancara_${code}`] = createEmptyInterviewRecord(code);
+        }
+      });
+      ['KS', 'G4', 'G5', 'G6', 'D-S'].forEach(code => {
+        if (!appState.records[`dokumentasi_${code}`]) {
+          appState.records[`dokumentasi_${code}`] = createEmptyDocumentationRecord(code);
+        }
+      });
+      ['G4', 'G5', 'G6'].forEach(code => {
+        if (!appState.records[`observasi_${code}`]) {
+          appState.records[`observasi_${code}`] = createEmptyObservationRecord(code);
+        }
+      });
+    }
+
+    async function loadPersistedState() {
+      ensureAllDefaultRecords();
+      const savedRecords = await dbGetAll(STORE_RECORDS);
+      savedRecords.forEach(rec => {
+        if (rec && rec.id) {
+          appState.records[rec.id] = rec;
+        }
+      });
+      const savedFiles = await dbGetAll(STORE_FILES);
+      savedFiles.forEach(f => {
+        if (f && f.id) {
+          appState.files[f.id] = f;
+        }
+      });
+    }
+
+    window.__onRemoteRecordsUpdate = (updates) => {
+      let changed = false;
+      Object.entries(updates).forEach(([id, remoteDoc]) => {
+        const localDoc = appState.records[id];
+        if (!localDoc || !localDoc.updatedAt || (remoteDoc.updatedAt && remoteDoc.updatedAt > localDoc.updatedAt)) {
+          appState.records[id] = remoteDoc;
+          dbPut(STORE_RECORDS, remoteDoc);
+          changed = true;
+        }
+      });
+      if (changed) renderApp();
+    };
+
+    let saveDebounceTimer = null;
+    function persistRecord(record, showNotification = false) {
+      record.updatedAt = new Date().toISOString();
+      appState.records[record.id] = record;
+      setSyncStatus('Menyimpan...');
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(async () => {
+        const ok = await dbPut(STORE_RECORDS, record);
+        if (window.__cloudSync && window.__cloudSync.enabled) {
+          window.__cloudSync.saveRecord(record.id, record);
+        }
+        setSyncStatus(ok ? 'Tersimpan otomatis' : 'Gagal menyimpan');
+        if (showNotification) {
+          if (ok) {
+            showToast('Data berhasil disimpan ke basis data.', 'success');
+          } else {
+            showToast('Terjadi kendala saat menyimpan data.', 'error');
+          }
+        }
+      }, 150);
+    }
+
+    function setSyncStatus(text) {
+      const badgeText = document.getElementById('sync-badge-text');
+      if (badgeText) badgeText.textContent = text;
+    }
+
+    /*************************************************************************
+     * 5. TOAST NOTIFICATIONS & CUSTOM CONFIRMATION / PREVIEW MODALS
+     *************************************************************************/
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-700 text-white border-emerald-600',
+        error: 'bg-rose-700 text-white border-rose-600',
+        info: 'bg-[#073B70] text-white border-sky-700'
+      };
+      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-200 ${colors[type] || colors.info}`;
+      el.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
+        <span class="flex-1">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    function showConfirmDialog({ title = 'Konfirmasi', message, confirmText = 'Ya, Hapus', cancelText = 'Batal', onConfirm }) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      okBtn.textContent = confirmText;
+      cancelBtn.textContent = cancelText;
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+      modal.classList.remove('hidden');
+    }
+
+    function openFilePreviewModal(fileId) {
+      const file = appState.files[fileId];
+      if (!file) {
+        showToast('File lampiran tidak ditemukan.', 'error');
+        return;
+      }
+      const modal = document.getElementById('preview-modal');
+      document.getElementById('preview-modal-title').textContent = file.name;
+      document.getElementById('preview-modal-subtitle').textContent = `${file.informant} • ${file.dataType.toUpperCase()} • Indikator #${file.indicatorNo}`;
+      const dlBtn = document.getElementById('preview-download-btn');
+      dlBtn.onclick = () => downloadStoredFile(fileId);
+
+      const body = document.getElementById('preview-modal-body');
+      if (file.isImage) {
+        body.innerHTML = `<img src="${file.dataUrl}" alt="${escapeHtml(file.name)}" class="max-w-full max-h-[72vh] object-contain rounded-xl shadow" />`;
+      } else if (file.ext === 'PDF') {
+        body.innerHTML = `<iframe src="${file.dataUrl}" class="w-full h-[72vh] rounded-xl border border-slate-300 bg-white" title="${escapeHtml(file.name)}"></iframe>`;
+      } else {
+        body.innerHTML = `
+          <div class="text-center p-8 bg-white rounded-2xl border border-slate-200 max-w-md">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-[#073B70]/10 text-[#073B70] flex items-center justify-center font-bold text-base mb-3">
+              ${escapeHtml(file.ext)}
+            </div>
+            <p class="font-bold text-slate-800 text-sm break-all">${escapeHtml(file.name)}</p>
+            <p class="text-xs text-slate-500 mt-1">Pratinjau langsung hanya tersedia untuk gambar dan PDF. Klik tombol Unduh File di atas untuk membuka dokumen ${escapeHtml(file.ext)}.</p>
+          </div>
+        `;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('preview-modal');
+      modal.classList.add('hidden');
+      document.getElementById('preview-modal-body').innerHTML = '';
+    }
+
+    function downloadStoredFile(fileId) {
+      const file = appState.files[fileId];
+      if (!file) return;
+      const a = document.createElement('a');
+      a.href = file.dataUrl;
+      a.download = file.name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    /*************************************************************************
+     * 6. NAVIGATION & HEADER / BOTTOM BAR SYNC
+     *************************************************************************/
+    function navigateTo(route, params = {}) {
+      appState.route = route;
+      if (params.informant !== undefined) appState.selectedInformant = params.informant;
+      if (params.type !== undefined) appState.selectedType = params.type;
+      if (params.step !== undefined) appState.formStep = params.step;
+      if (params.adminTab !== undefined) appState.adminTab = params.adminTab;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function handleAdminNav() {
+      if (appState.isAdminAuthenticated) {
+        navigateTo('admin');
+      } else {
+        navigateTo('admin-login');
+      }
+    }
+
+    function updateChrome() {
+      // Update Header Page Title
+      const titleMap = {
+        'beranda': 'Ekosistem Digital Pembelajaran',
+        'isi-data': 'Pilih Informan & Instrumen',
+        'form': appState.selectedInformant
+          ? `${INFORMANTS[appState.selectedInformant]?.shortLabel || appState.selectedInformant} • ${capitalize(appState.selectedType || '')}`
+          : 'Pengisian Instrumen',
+        'panduan': 'Panduan Pengisian Data',
+        'informasi': 'Informasi Penelitian Tesis',
+        'admin-login': 'Login Administrator',
+        'admin': 'Panel Admin Penelitian'
+      };
+      const headerTitle = document.getElementById('header-page-title');
+      if (headerTitle) headerTitle.textContent = titleMap[appState.route] || 'Ekosistem Digital Pembelajaran';
+
+      // Update Header Admin Button Label
+      const adminLabel = document.getElementById('header-admin-label');
+      if (adminLabel) {
+        adminLabel.textContent = appState.isAdminAuthenticated ? 'Panel Admin' : 'Admin';
+      }
+
+      // Refresh Header Logo Slot (Transparent background, no circular frame, larger size)
+      const headerLogoSlot = document.getElementById('header-logo-slot');
+      if (headerLogoSlot) {
+        headerLogoSlot.innerHTML = getUmpriLogoSVG('w-12 h-12 sm:w-[54px] sm:h-[54px]', '');
+      }
+
+      // Highlight Active Bottom Menu Item in Orange (#F58220)
+      document.querySelectorAll('#bottom-nav .nav-item').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        const isActive =
+          (target === 'beranda' && appState.route === 'beranda') ||
+          (target === 'isi-data' && (appState.route === 'isi-data' || appState.route === 'form')) ||
+          (target === 'panduan' && appState.route === 'panduan') ||
+          (target === 'informasi' && appState.route === 'informasi');
+
+        const indicator = btn.querySelector('.nav-indicator');
+        if (isActive) {
+          btn.classList.remove('text-slate-500');
+          btn.classList.add('text-[#F58220]');
+          if (indicator) {
+            indicator.classList.remove('bg-transparent');
+            indicator.classList.add('bg-[#F58220]');
+          }
+        } else {
+          btn.classList.remove('text-[#F58220]');
+          btn.classList.add('text-slate-500');
+          if (indicator) {
+            indicator.classList.remove('bg-[#F58220]');
+            indicator.classList.add('bg-transparent');
+          }
+        }
+      });
+    }
+
+    function capitalize(str) {
+      if (!str) return '';
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    /*************************************************************************
+     * 7. PROGRESS CALCULATION HELPERS
+     *************************************************************************/
+    function getRecordProgress(rec) {
+      if (!rec) return { filled: 0, total: 1, pct: 0 };
+      if (rec.type === 'wawancara') {
+        const qs = rec.informant === 'KS' ? INTERVIEW_KS_QUESTIONS : INTERVIEW_TEACHER_QUESTIONS;
+        const filled = qs.filter(q => (rec.answers[q.no] || '').trim().length > 0).length;
+        return { filled, total: qs.length, pct: Math.round((filled / qs.length) * 100) };
+      }
+      if (rec.type === 'dokumentasi') {
+        const total = DOCUMENTATION_INDICATORS.length;
+        const filled = DOCUMENTATION_INDICATORS.filter(ind => {
+          const item = rec.items[ind.no];
+          return item && (item.status === 'Ada' || item.status === 'Tidak Ada');
+        }).length;
+        return { filled, total, pct: Math.round((filled / total) * 100) };
+      }
+      if (rec.type === 'observasi') {
+        const total = OBSERVATION_INDICATORS.length;
+        const filled = OBSERVATION_INDICATORS.filter(ind => {
+          const item = rec.items[ind.no];
+          return item && (item.status === 'Ada' || item.status === 'Tidak Ada');
+        }).length;
+        return { filled, total, pct: Math.round((filled / total) * 100) };
+      }
+      return { filled: 0, total: 1, pct: 0 };
+    }
+
+    function getGlobalStats() {
+      const interviewKeys = ['wawancara_KS', 'wawancara_G4', 'wawancara_G5', 'wawancara_G6'];
+      const docKeys = ['dokumentasi_KS', 'dokumentasi_G4', 'dokumentasi_G5', 'dokumentasi_G6', 'dokumentasi_D-S'];
+      const obsKeys = ['observasi_G4', 'observasi_G5', 'observasi_G6'];
+
+      const calcGroup = (keys) => {
+        let filled = 0;
+        let total = 0;
+        keys.forEach(k => {
+          const p = getRecordProgress(appState.records[k]);
+          filled += p.filled;
+          total += p.total;
+        });
+        return { filled, total, pct: total ? Math.round((filled / total) * 100) : 0 };
+      };
+
+      const allFiles = Object.values(appState.files);
+      const photoCount = allFiles.filter(f => f.isImage).length;
+      const docCount = allFiles.filter(f => !f.isImage).length;
+
+      return {
+        wawancara: calcGroup(interviewKeys),
+        dokumentasi: calcGroup(docKeys),
+        observasi: calcGroup(obsKeys),
+        photoCount,
+        docCount
+      };
+    }
+
+    /*************************************************************************
+     * 8. VIEW RENDERERS (BERANDA, ISI DATA, FORM, PANDUAN, INFORMASI)
+     *************************************************************************/
+    function renderApp() {
+      updateChrome();
+      const container = document.getElementById('app-content');
+      if (!container) return;
+
+      switch (appState.route) {
+        case 'beranda':
+          container.innerHTML = renderBeranda();
+          break;
+        case 'isi-data':
+          container.innerHTML = renderIsiDataSelector();
+          break;
+        case 'form':
+          container.innerHTML = renderStepForm();
+          break;
+        case 'panduan':
+          container.innerHTML = renderPanduan();
+          break;
+        case 'informasi':
+          container.innerHTML = renderInformasi();
+          break;
+        case 'admin-login':
+          container.innerHTML = renderAdminLogin();
+          break;
+        case 'admin':
+          if (!appState.isAdminAuthenticated) {
+            appState.route = 'admin-login';
+            container.innerHTML = renderAdminLogin();
+          } else {
+            container.innerHTML = renderAdminPortal();
+          }
+          break;
+        default:
+          container.innerHTML = renderBeranda();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 8A. HALAMAN INDEX (COVER TESIS DIGITAL)
+    // -----------------------------------------------------------------------
+    function renderBeranda() {
+      const stats = getGlobalStats();
+      return `
+        <div class="max-w-2xl mx-auto">
+          <!-- Digital Thesis Cover Card -->
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <!-- Top Deep Blue Banner -->
+            <div class="bg-[#073B70] px-6 py-5 text-center border-b-4 border-[#F58220]">
+              <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-sky-200">
+                Instrumen Pengumpulan Data Penelitian Tesis
+              </p>
+              <p class="text-xs sm:text-sm font-semibold text-white mt-1">
+                ${escapeHtml(RESEARCH_META.location)}
+              </p>
+            </div>
+
+            <!-- Cover Content -->
+            <div class="px-6 sm:px-10 py-8 sm:py-10 text-center flex flex-col items-center">
+              <!-- Official UMPRI Logo -->
+              <div class="mb-6 flex items-center justify-center">
+                ${getUmpriLogoSVG('w-28 h-28 sm:w-32 sm:h-32', 'rounded-2xl')}
+              </div>
+
+              <!-- Thesis Title -->
+              <span class="inline-block px-3 py-1 rounded-full bg-[#F58220]/10 text-[#D96B0E] text-xs font-bold uppercase tracking-wider mb-3">
+                Judul Penelitian Tesis
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#073B70] leading-snug tracking-tight max-w-xl">
+                ${escapeHtml(RESEARCH_META.title)}
+              </h2>
+              <p class="text-xs sm:text-sm font-medium text-slate-500 mt-2">
+                Lokasi Penelitian: <strong class="text-slate-700">${escapeHtml(RESEARCH_META.location)}</strong>
+              </p>
+
+              <!-- Divider -->
+              <div class="w-20 h-1 rounded-full bg-[#F58220] my-6"></div>
+
+              <!-- Researcher Identity Block -->
+              <div class="w-full max-w-md bg-[#F4F6F9] rounded-2xl p-5 border border-slate-200/70 text-left space-y-2.5">
+                <div class="flex justify-between items-center gap-2 border-b border-slate-200/70 pb-2">
+                  <span class="text-xs font-medium text-slate-500">Peneliti</span>
+                  <span class="text-sm font-bold text-slate-900">${escapeHtml(RESEARCH_META.researcher)}</span>
+                </div>
+                <div class="flex justify-between items-center gap-2 border-b border-slate-200/70 pb-2">
+                  <span class="text-xs font-medium text-slate-500">NIM</span>
+                  <span class="text-sm font-bold text-[#073B70]">${escapeHtml(RESEARCH_META.nim)}</span>
+                </div>
+                <div class="flex justify-between items-center gap-2 border-b border-slate-200/70 pb-2">
+                  <span class="text-xs font-medium text-slate-500">Program Studi</span>
+                  <span class="text-sm font-semibold text-slate-800 text-right">${escapeHtml(RESEARCH_META.program)}</span>
+                </div>
+                <div class="flex justify-between items-center gap-2">
+                  <span class="text-xs font-medium text-slate-500">Universitas</span>
+                  <span class="text-sm font-bold text-[#073B70] text-right">${escapeHtml(RESEARCH_META.university)}</span>
+                </div>
+              </div>
+
+              <!-- Primary Action CTA Button -->
+              <div class="w-full max-w-md mt-7">
+                <button
+                  onclick="navigateTo('isi-data', { informant: null, type: null })"
+                  class="cursor-pointer w-full py-4 px-6 rounded-2xl bg-[#F58220] hover:bg-[#D96B0E] active:scale-[0.99] text-white font-extrabold text-sm sm:text-base tracking-wide shadow-md shadow-[#F58220]/25 flex items-center justify-center gap-2.5 transition"
+                >
+                  <span>ISI DATA PENELITIAN</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Real-Time Progress Summary Strip -->
+          <div class="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 shadow-2xs">
+              <p class="text-[11px] font-semibold text-slate-500">Wawancara</p>
+              <p class="text-lg sm:text-xl font-extrabold text-[#073B70] mt-0.5">${stats.wawancara.pct}%</p>
+              <p class="text-[11px] text-slate-400">${stats.wawancara.filled}/${stats.wawancara.total} soal</p>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 shadow-2xs">
+              <p class="text-[11px] font-semibold text-slate-500">Dokumentasi</p>
+              <p class="text-lg sm:text-xl font-extrabold text-[#F58220] mt-0.5">${stats.dokumentasi.pct}%</p>
+              <p class="text-[11px] text-slate-400">${stats.dokumentasi.filled}/${stats.dokumentasi.total} indikator</p>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 shadow-2xs">
+              <p class="text-[11px] font-semibold text-slate-500">Observasi</p>
+              <p class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-0.5">${stats.observasi.pct}%</p>
+              <p class="text-[11px] text-slate-400">${stats.observasi.filled}/${stats.observasi.total} indikator</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 8B. HALAMAN PEMILIHAN INFORMAN & JENIS PENGUMPULAN DATA
+    // -----------------------------------------------------------------------
+    function renderIsiDataSelector() {
+      const infKeys = ['KS', 'G4', 'G5', 'G6', 'D-S'];
+      const selectedInf = appState.selectedInformant ? INFORMANTS[appState.selectedInformant] : null;
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-6">
+          <!-- Step 1: Pilih Informan / Subjek -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs">
+            <div class="flex items-center gap-2.5 mb-1">
+              <span class="w-6 h-6 rounded-full bg-[#073B70] text-white text-xs font-bold flex items-center justify-center">1</span>
+              <h2 class="text-base sm:text-lg font-bold text-[#073B70]">Pilih Informan / Kelompok Data</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mb-4 ml-8">
+              Pilih informan penelitian atau kelompok dokumentasi sekolah untuk memulai pengisian.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${infKeys.map(code => {
+                const inf = INFORMANTS[code];
+                const isSelected = appState.selectedInformant === code;
+                const badgeColor = code === 'KS'
+                  ? 'bg-[#073B70] text-white'
+                  : code === 'D-S'
+                  ? 'bg-teal-700 text-white'
+                  : 'bg-[#F58220] text-white';
+
+                return `
+                  <button
+                    onclick="selectInformant('${code}')"
+                    class="cursor-pointer text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 active:scale-[0.99] ${
+                      isSelected
+                        ? 'border-[#F58220] bg-[#FFF3E8]/50 shadow-xs'
+                        : 'border-slate-200 hover:border-[#073B70]/50 bg-white'
+                    }"
+                  >
+                    <span class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold shrink-0 ${badgeColor}">
+                      ${escapeHtml(code)}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-bold text-slate-900">${escapeHtml(inf.label)}</p>
+                      <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHtml(inf.description)}</p>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Step 2: Pilih Jenis Pengumpulan Data (Muncul setelah informan dipilih) -->
+          ${selectedInf ? `
+            <div id="instrument-type-section" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs">
+              <div class="flex items-center gap-2.5 mb-1">
+                <span class="w-6 h-6 rounded-full bg-[#F58220] text-white text-xs font-bold flex items-center justify-center">2</span>
+                <h2 class="text-base sm:text-lg font-bold text-[#073B70]">
+                  Pilih Jenis Pengumpulan Data — ${escapeHtml(selectedInf.shortLabel)}
+                </h2>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 mb-4 ml-8">
+                Setiap jenis instrumen memiliki warna tombol dan formulir bertahap tersendiri.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                ${selectedInf.hasInterview ? (() => {
+                  const rec = appState.records[`wawancara_${selectedInf.code}`];
+                  const prog = getRecordProgress(rec);
+                  return `
+                    <button
+                      onclick="startInstrumentForm('${selectedInf.code}', 'wawancara')"
+                      class="cursor-pointer text-left p-4 rounded-2xl bg-[#073B70] hover:bg-[#05294F] active:scale-[0.99] text-white shadow-sm transition flex flex-col justify-between gap-3"
+                    >
+                      <div>
+                        <span class="inline-block px-2 py-0.5 rounded bg-white/15 text-[11px] font-semibold">Instrumen 1</span>
+                        <h3 class="text-base font-extrabold mt-2">Wawancara</h3>
+                        <p class="text-xs text-sky-100 mt-1">
+                          ${selectedInf.code === 'KS' ? '14 Pertanyaan Kepala Sekolah' : '13 Pertanyaan Guru Kelas'}
+                        </p>
+                      </div>
+                      <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs">
+                        <span>Progres: <strong>${prog.pct}%</strong></span>
+                        <span class="font-bold underline">Mulai &rarr;</span>
+                      </div>
+                    </button>
+                  `;
+                })() : ''}
+
+                ${selectedInf.hasDocumentation ? (() => {
+                  const rec = appState.records[`dokumentasi_${selectedInf.code}`];
+                  const prog = getRecordProgress(rec);
+                  return `
+                    <button
+                      onclick="startInstrumentForm('${selectedInf.code}', 'dokumentasi')"
+                      class="cursor-pointer text-left p-4 rounded-2xl bg-[#F58220] hover:bg-[#D96B0E] active:scale-[0.99] text-white shadow-sm transition flex flex-col justify-between gap-3"
+                    >
+                      <div>
+                        <span class="inline-block px-2 py-0.5 rounded bg-white/20 text-[11px] font-semibold">${escapeHtml(selectedInf.docCode)}</span>
+                        <h3 class="text-base font-extrabold mt-2">Dokumentasi</h3>
+                        <p class="text-xs text-orange-50 mt-1">
+                          18 Indikator Bukti Dokumentasi &amp; Lampiran
+                        </p>
+                      </div>
+                      <div class="pt-2 border-t border-white/20 flex items-center justify-between text-xs">
+                        <span>Progres: <strong>${prog.pct}%</strong></span>
+                        <span class="font-bold underline">Mulai &rarr;</span>
+                      </div>
+                    </button>
+                  `;
+                })() : ''}
+
+                ${selectedInf.hasObservation ? (() => {
+                  const rec = appState.records[`observasi_${selectedInf.code}`];
+                  const prog = getRecordProgress(rec);
+                  return `
+                    <button
+                      onclick="startInstrumentForm('${selectedInf.code}', 'observasi')"
+                      class="cursor-pointer text-left p-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white shadow-sm transition flex flex-col justify-between gap-3"
+                    >
+                      <div>
+                        <span class="inline-block px-2 py-0.5 rounded bg-white/15 text-[11px] font-semibold">${escapeHtml(selectedInf.obsCode)}</span>
+                        <h3 class="text-base font-extrabold mt-2">Observasi</h3>
+                        <p class="text-xs text-emerald-100 mt-1">
+                          11 Indikator Observasi Praktik Pembelajaran
+                        </p>
+                      </div>
+                      <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs">
+                        <span>Progres: <strong>${prog.pct}%</strong></span>
+                        <span class="font-bold underline">Mulai &rarr;</span>
+                      </div>
+                    </button>
+                  `;
+                })() : ''}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function selectInformant(code) {
+      appState.selectedInformant = code;
+      renderApp();
+      setTimeout(() => {
+        const el = document.getElementById('instrument-type-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
+    }
+
+    function startInstrumentForm(informantCode, type) {
+      if (informantCode === 'KS' && type === 'observasi') {
+        showToast('Observasi tidak tersedia untuk Kepala Sekolah (KS).', 'error');
+        return;
+      }
+      appState.selectedInformant = informantCode;
+      appState.selectedType = type;
+      appState.formStep = 0;
+      navigateTo('form');
+    }
+
+    // -----------------------------------------------------------------------
+    // 8C. FORMULIR BERTAHAP GAYA GOOGLE FORMS (6 TAHAP PER INSTRUMEN)
+    // -----------------------------------------------------------------------
+    function getFormStepsMeta(type) {
+      return [
+        { step: 0, title: 'Tahap 1: Identitas Formulir', short: 'Identitas' },
+        { step: 1, title: 'Tahap 2: Infrastruktur dan Perangkat Digital', short: 'Komponen 1' },
+        { step: 2, title: 'Tahap 3: Sumber dan Media Digital', short: 'Komponen 2' },
+        { step: 3, title: 'Tahap 4: Guru dalam Penggunaan Teknologi Digital', short: 'Komponen 3' },
+        { step: 4, title: 'Tahap 5: Dukungan Sekolah terhadap Pembelajaran Digital', short: 'Komponen 4' },
+        { step: 5, title: 'Tahap 6: Tinjauan Isian & Simpan', short: 'Tinjauan' }
+      ];
+    }
+
+    function renderStepForm() {
+      const code = appState.selectedInformant;
+      const type = appState.selectedType;
+      if (!code || !type) return renderIsiDataSelector();
+
+      const recKey = `${type}_${code}`;
+      const rec = appState.records[recKey];
+      if (!rec) return renderIsiDataSelector();
+
+      const steps = getFormStepsMeta(type);
+      const currentStep = Math.max(0, Math.min(steps.length - 1, appState.formStep));
+      appState.formStep = currentStep;
+      const stepMeta = steps[currentStep];
+      const progressPct = Math.round(((currentStep + 1) / steps.length) * 100);
+
+      const typeBadgeStyles = {
+        wawancara: 'bg-[#073B70] text-white',
+        dokumentasi: 'bg-[#F58220] text-white',
+        observasi: 'bg-emerald-700 text-white'
+      };
+
+      let bodyHtml = '';
+      if (currentStep === 0) {
+        bodyHtml = renderFormIdentityStep(rec);
+      } else if (currentStep >= 1 && currentStep <= 4) {
+        const componentName = COMPONENTS_LIST[currentStep - 1];
+        if (type === 'wawancara') {
+          bodyHtml = renderInterviewComponentStep(rec, componentName);
+        } else if (type === 'dokumentasi') {
+          bodyHtml = renderEvidenceComponentStep(rec, componentName, DOCUMENTATION_INDICATORS);
+        } else if (type === 'observasi') {
+          bodyHtml = renderEvidenceComponentStep(rec, componentName, OBSERVATION_INDICATORS);
+        }
+      } else {
+        bodyHtml = renderFormReviewStep(rec);
+      }
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-4">
+          <!-- Top Breadcrumb & Step Indicator Card -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <button
+                onclick="navigateTo('isi-data')"
+                class="cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#073B70] transition"
+              >
+                <span>&larr; Ganti Informan / Instrumen</span>
+              </button>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${typeBadgeStyles[type]}">
+                ${escapeHtml(INFORMANTS[code]?.shortLabel || code)} • ${escapeHtml(capitalize(type))}
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-base sm:text-lg font-extrabold text-[#073B70]">${escapeHtml(stepMeta.title)}</h2>
+              <span class="text-xs font-bold text-[#F58220] shrink-0">Tahap ${currentStep + 1} dari ${steps.length}</span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-[#F58220] transition-all duration-300" style="width: ${progressPct}%"></div>
+            </div>
+
+            <!-- Clickable Step Pills -->
+            <div class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1">
+              ${steps.map(s => `
+                <button
+                  onclick="goToFormStep(${s.step})"
+                  class="cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition ${
+                    s.step === currentStep
+                      ? 'bg-[#073B70] text-white'
+                      : s.step < currentStep
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                  }"
+                >
+                  ${s.step + 1}. ${escapeHtml(s.short)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Active Stage Form Cards -->
+          <div class="space-y-4">
+            ${bodyHtml}
+          </div>
+
+          <!-- Bottom Navigation Buttons (Distinct Colors, Easy Thumb Reach) -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between gap-3">
+            ${currentStep > 0 ? `
+              <button
+                type="button"
+                onclick="goToFormStep(${currentStep - 1})"
+                class="cursor-pointer px-4 sm:px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 border border-slate-300 transition"
+              >
+                &larr; Sebelumnya
+              </button>
+            ` : `
+              <button
+                type="button"
+                onclick="navigateTo('isi-data')"
+                class="cursor-pointer px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 transition"
+              >
+                &larr; Kembali
+              </button>
+            `}
+
+            ${currentStep < steps.length - 1 ? `
+              <button
+                type="button"
+                onclick="goToFormStep(${currentStep + 1})"
+                class="cursor-pointer px-5 sm:px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-[#073B70] hover:bg-[#05294F] active:scale-[0.98] text-white shadow-sm transition ml-auto"
+              >
+                Selanjutnya &rarr;
+              </button>
+            ` : `
+              <button
+                type="button"
+                onclick="finishAndSaveForm('${rec.id}')"
+                class="cursor-pointer px-5 sm:px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white shadow-sm transition ml-auto"
+              >
+                Simpan dan Selesaikan
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function goToFormStep(stepIndex) {
+      appState.formStep = stepIndex;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function renderFormIdentityStep(rec) {
+      if (rec.type === 'wawancara') {
+        const id = rec.identity;
+        return `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
+            <h3 class="text-sm font-bold text-[#073B70] uppercase tracking-wider border-b border-slate-100 pb-2">
+              Identitas Wawancara (${escapeHtml(id.kodeInforman)})
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Kode Informan</label>
+                <input type="text" value="${escapeHtml(id.kodeInforman)}" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-[#073B70]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Jabatan</label>
+                <input type="text" value="${escapeHtml(id.jabatan)}" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-semibold text-slate-700" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Informan</label>
+                <input
+                  type="text"
+                  value="${escapeHtml(id.namaInforman)}"
+                  oninput="updateIdentityField('${rec.id}', 'namaInforman', this.value)"
+                  placeholder="Masukkan nama lengkap informan..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#073B70] focus:ring-2 focus:ring-[#073B70]/15 outline-none text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Tempat Wawancara</label>
+                <input
+                  type="text"
+                  value="${escapeHtml(id.tempatWawancara)}"
+                  oninput="updateIdentityField('${rec.id}', 'tempatWawancara', this.value)"
+                  placeholder="Contoh: Ruang Kepala Sekolah..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#073B70] focus:ring-2 focus:ring-[#073B70]/15 outline-none text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Wawancara</label>
+                <input
+                  type="date"
+                  value="${escapeHtml(id.tanggalWawancara)}"
+                  oninput="updateIdentityField('${rec.id}', 'tanggalWawancara', this.value)"
+                  placeholder="Pilih tanggal wawancara..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#073B70] focus:ring-2 focus:ring-[#073B70]/15 outline-none text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Waktu Mulai</label>
+                <input
+                  type="time"
+                  value="${escapeHtml(id.waktuMulai)}"
+                  oninput="updateIdentityField('${rec.id}', 'waktuMulai', this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#073B70] focus:ring-2 focus:ring-[#073B70]/15 outline-none text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Waktu Selesai</label>
+                <input
+                  type="time"
+                  value="${escapeHtml(id.waktuSelesai)}"
+                  oninput="updateIdentityField('${rec.id}', 'waktuSelesai', this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#073B70] focus:ring-2 focus:ring-[#073B70]/15 outline-none text-sm"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Pewawancara</label>
+                <input
+                  type="text"
+                  value="${escapeHtml(id.namaPewawancara)}"
+                  oninput="updateIdentityField('${rec.id}', 'namaPewawancara', this.value)"
+                  placeholder="Masukkan nama pewawancara..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#073B70] focus:ring-2 focus:ring-[#073B70]/15 outline-none text-sm"
+                />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (rec.type === 'dokumentasi') {
+        const id = rec.identity;
+        return `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
+            <h3 class="text-sm font-bold text-[#073B70] uppercase tracking-wider border-b border-slate-100 pb-2">
+              Identitas Dokumentasi (${escapeHtml(rec.docCode)})
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Kode Terkait</label>
+                <input type="text" value="${escapeHtml(id.kodeTerkait)}" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-[#073B70]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Hari / Tanggal</label>
+                <input
+                  type="date"
+                  value="${escapeHtml(id.hariTanggal)}"
+                  oninput="updateIdentityField('${rec.id}', 'hariTanggal', this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#F58220] focus:ring-2 focus:ring-[#F58220]/15 outline-none text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Tempat Dokumentasi</label>
+                <input
+                  type="text"
+                  value="${escapeHtml(id.tempatDokumentasi)}"
+                  oninput="updateIdentityField('${rec.id}', 'tempatDokumentasi', this.value)"
+                  placeholder="Contoh: SD Muhammadiyah Pringsewu..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#F58220] focus:ring-2 focus:ring-[#F58220]/15 outline-none text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Pengumpul Data</label>
+                <input
+                  type="text"
+                  value="${escapeHtml(id.namaPengumpulData)}"
+                  oninput="updateIdentityField('${rec.id}', 'namaPengumpulData', this.value)"
+                  placeholder="Masukkan nama pengumpul data..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#F58220] focus:ring-2 focus:ring-[#F58220]/15 outline-none text-sm"
+                />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Observasi Identity
+      const id = rec.identity;
+      return `
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
+          <h3 class="text-sm font-bold text-[#073B70] uppercase tracking-wider border-b border-slate-100 pb-2">
+            Identitas Observasi (${escapeHtml(rec.obsCode)})
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Kode Guru</label>
+              <input type="text" value="${escapeHtml(id.kodeGuru)}" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-emerald-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Kelas</label>
+              <input
+                type="text"
+                value="${escapeHtml(id.kelas)}"
+                oninput="updateIdentityField('${rec.id}', 'kelas', this.value)"
+                placeholder="Contoh: IV / V / VI..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 outline-none text-sm"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Guru</label>
+              <input
+                type="text"
+                value="${escapeHtml(id.namaGuru)}"
+                oninput="updateIdentityField('${rec.id}', 'namaGuru', this.value)"
+                placeholder="Masukkan nama lengkap guru yang diamati..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 outline-none text-sm"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Mata Pelajaran / Materi</label>
+              <input
+                type="text"
+                value="${escapeHtml(id.mataPelajaranMateri)}"
+                oninput="updateIdentityField('${rec.id}', 'mataPelajaranMateri', this.value)"
+                placeholder="Contoh: Bahasa Indonesia — Teks Eksplanasi..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 outline-none text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Tempat Observasi</label>
+              <input
+                type="text"
+                value="${escapeHtml(id.tempatObservasi)}"
+                oninput="updateIdentityField('${rec.id}', 'tempatObservasi', this.value)"
+                placeholder="Contoh: Ruang Kelas IV SD Muhammadiyah Pringsewu..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 outline-none text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Hari / Tanggal</label>
+              <input
+                type="date"
+                value="${escapeHtml(id.hariTanggal)}"
+                oninput="updateIdentityField('${rec.id}', 'hariTanggal', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 outline-none text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Waktu Mulai</label>
+              <input
+                type="time"
+                value="${escapeHtml(id.waktuMulai)}"
+                oninput="updateIdentityField('${rec.id}', 'waktuMulai', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 outline-none text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Waktu Selesai</label>
+              <input
+                type="time"
+                value="${escapeHtml(id.waktuSelesai)}"
+                oninput="updateIdentityField('${rec.id}', 'waktuSelesai', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 outline-none text-sm"
+              />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateIdentityField(recId, field, value) {
+      const rec = appState.records[recId];
+      if (!rec) return;
+      rec.identity[field] = value;
+      persistRecord(rec, false);
+    }
+
+    function renderInterviewComponentStep(rec, componentName) {
+      const allQuestions = rec.informant === 'KS' ? INTERVIEW_KS_QUESTIONS : INTERVIEW_TEACHER_QUESTIONS;
+      const filtered = allQuestions.filter(q => q.component === componentName);
+      const isLastComponent = componentName === COMPONENTS_LIST[3] && rec.informant !== 'KS';
+
+      return `
+        ${filtered.map(q => `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[#073B70] text-white text-xs font-extrabold">
+                Pertanyaan ${String(q.no).padStart(2, '0')}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">
+                Komponen: ${escapeHtml(q.component)}
+              </span>
+            </div>
+
+            <div class="bg-[#F4F6F9] rounded-xl p-3 border border-slate-200/60">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[#F58220]">Indikator</p>
+              <p class="text-xs sm:text-sm font-medium text-slate-700 mt-0.5">${escapeHtml(q.indicator)}</p>
+            </div>
+
+            <div>
+              <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+                ${escapeHtml(q.question)}
+              </p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">Jawaban / Catatan Pewawancara</label>
+              <textarea
+                rows="4"
+                oninput="updateInterviewAnswer('${rec.id}', ${q.no}, this.value)"
+                placeholder="Tuliskan jawaban atau catatan hasil wawancara di sini..."
+                class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-[#073B70] focus:ring-2 focus:ring-[#073B70]/15 outline-none text-sm leading-relaxed"
+              >${escapeHtml(rec.answers[q.no] || '')}</textarea>
+            </div>
+          </div>
+        `).join('')}
+
+        ${isLastComponent ? `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-2">
+            <label class="block text-xs font-bold text-[#073B70] uppercase tracking-wider">
+              Catatan umum / pertanyaan lanjutan (bila diperlukan):
+            </label>
+            <textarea
+              rows="3"
+              oninput="updateInterviewCatatan('${rec.id}', this.value)"
+              placeholder="Tuliskan catatan umum atau pertanyaan lanjutan apabila diperlukan..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#073B70] focus:ring-2 focus:ring-[#073B70]/15 outline-none text-sm"
+            >${escapeHtml(rec.catatanUmum || '')}</textarea>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function updateInterviewAnswer(recId, qNo, value) {
+      const rec = appState.records[recId];
+      if (!rec) return;
+      rec.answers[qNo] = value;
+      persistRecord(rec, false);
+    }
+
+    function updateInterviewCatatan(recId, value) {
+      const rec = appState.records[recId];
+      if (!rec) return;
+      rec.catatanUmum = value;
+      persistRecord(rec, false);
+    }
+
+    // Shared Renderer for Dokumentasi (18 indicators) and Observasi (11 indicators)
+    function renderEvidenceComponentStep(rec, componentName, indicatorList) {
+      const filtered = indicatorList.filter(ind => ind.component === componentName);
+      const isObservation = rec.type === 'observasi';
+
+      return `
+        ${isObservation ? `
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 leading-relaxed">
+            <strong>Catatan Observasi:</strong> Kolom <em>Hasil Pengamatan</em> tidak ditampilkan pada formulir online ini dan akan otomatis disediakan sebagai bagian kosong pada hasil ekspor <strong>Word (.docx)</strong> maupun <strong>PDF</strong> agar dapat diisi manual setelah meninjau bukti.
+          </div>
+        ` : ''}
+
+        ${filtered.map(ind => {
+          const item = rec.items[ind.no] || { status: '', jenisNama: '', sumberPeriode: '', isiKeterangan: '', fileIds: [] };
+          const isAda = item.status === 'Ada';
+          const isTidakAda = item.status === 'Tidak Ada';
+          const attachedFiles = (item.fileIds || []).map(fid => appState.files[fid]).filter(Boolean);
+
+          return `
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg ${isObservation ? 'bg-emerald-700' : 'bg-[#F58220]'} text-white text-xs font-extrabold">
+                  Indikator ${String(ind.no).padStart(2, '0')}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">
+                  Komponen: ${escapeHtml(ind.component)}
+                </span>
+              </div>
+
+              <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+                ${escapeHtml(ind.indicator)}
+              </p>
+
+              <!-- Bukti Dokumentasi Status Toggle (Ada / Tidak Ada) -->
+              <div class="pt-1">
+                <label class="block text-xs font-bold text-slate-700 mb-2">Bukti Dokumentasi</label>
+                <div class="grid grid-cols-2 gap-3 max-w-sm">
+                  <button
+                    type="button"
+                    onclick="setEvidenceStatus('${rec.id}', ${ind.no}, 'Ada')"
+                    class="cursor-pointer py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold border-2 transition flex items-center justify-center gap-2 ${
+                      isAda
+                        ? 'bg-emerald-600 border-emerald-600 text-white shadow-xs'
+                        : 'bg-white border-slate-200 hover:border-emerald-500 text-slate-700'
+                    }"
+                  >
+                    <span>&#10003; Ada</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="setEvidenceStatus('${rec.id}', ${ind.no}, 'Tidak Ada')"
+                    class="cursor-pointer py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold border-2 transition flex items-center justify-center gap-2 ${
+                      isTidakAda
+                        ? 'bg-rose-600 border-rose-600 text-white shadow-xs'
+                        : 'bg-white border-slate-200 hover:border-rose-500 text-slate-700'
+                    }"
+                  >
+                    <span>&#10005; Tidak Ada</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Conditional Details & File Upload when Status === 'Ada' -->
+              ${isAda ? `
+                <div class="mt-3 pt-4 border-t border-slate-100 space-y-3.5 bg-[#F4F6F9]/70 p-4 rounded-2xl">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Jenis / Nama</label>
+                      <input
+                        type="text"
+                        value="${escapeHtml(item.jenisNama)}"
+                        oninput="updateEvidenceField('${rec.id}', ${ind.no}, 'jenisNama', this.value)"
+                        placeholder="Contoh: Modul Ajar Kelas V..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-[#073B70] outline-none text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Sumber / Periode</label>
+                      <input
+                        type="text"
+                        value="${escapeHtml(item.sumberPeriode)}"
+                        oninput="updateEvidenceField('${rec.id}', ${ind.no}, 'sumberPeriode', this.value)"
+                        placeholder="Contoh: Dokumen sekolah tahun pelajaran 2026/2027..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-[#073B70] outline-none text-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Isi / Keterangan</label>
+                    <textarea
+                      rows="2"
+                      oninput="updateEvidenceField('${rec.id}', ${ind.no}, 'isiKeterangan', this.value)"
+                      placeholder="Jelaskan isi dokumen atau bukti yang diunggah..."
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-[#073B70] outline-none text-sm"
+                    >${escapeHtml(item.isiKeterangan)}</textarea>
+                  </div>
+
+                  <!-- Multi-File Upload -->
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                      Unggah Foto atau Dokumen (JPG, JPEG, PNG, PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX)
+                    </label>
+                    <label class="cursor-pointer flex flex-col items-center justify-center w-full p-4 rounded-xl border-2 border-dashed border-[#073B70]/35 hover:border-[#F58220] bg-white transition text-center">
+                      <svg class="w-6 h-6 text-[#073B70] mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                      </svg>
+                      <span class="text-xs font-bold text-[#073B70]">Klik untuk memilih satu atau beberapa file</span>
+                      <span class="text-[11px] text-slate-400 mt-0.5">Dapat mengunggah lebih dari satu file untuk indikator ini</span>
+                      <input
+                        type="file"
+                        multiple
+                        accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+                        onchange="handleEvidenceFileUpload(event, '${rec.id}', ${ind.no})"
+                        class="hidden"
+                      />
+                    </label>
+
+                    <!-- Attached Files List -->
+                    ${attachedFiles.length > 0 ? `
+                      <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${attachedFiles.map(f => `
+                          <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200">
+                            <div onclick="openFilePreviewModal('${f.id}')" class="cursor-pointer flex items-center gap-2.5 min-w-0 flex-1">
+                              ${f.isImage
+                                ? `<img src="${f.dataUrl}" alt="${escapeHtml(f.name)}" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-slate-200" />`
+                                : `<div class="w-10 h-10 rounded-lg bg-[#073B70]/10 text-[#073B70] font-extrabold text-[10px] flex items-center justify-center shrink-0">${escapeHtml(f.ext)}</div>`
+                              }
+                              <div class="min-w-0">
+                                <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(f.name)}</p>
+                                <p class="text-[10px] text-slate-400">${formatBytes(f.size)} • Klik pratinjau</p>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onclick="removeEvidenceFile('${rec.id}', ${ind.no}, '${f.id}')"
+                              class="cursor-pointer p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition shrink-0"
+                              title="Hapus file"
+                            >
+                              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                              </svg>
+                            </button>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function setEvidenceStatus(recId, indNo, newStatus) {
+      const rec = appState.records[recId];
+      if (!rec) return;
+      const item = rec.items[indNo];
+      if (!item) return;
+
+      if (newStatus === 'Tidak Ada' && item.status === 'Ada' && item.fileIds && item.fileIds.length > 0) {
+        showConfirmDialog({
+          title: 'Ubah Status Menjadi Tidak Ada?',
+          message: `Terdapat ${item.fileIds.length} file bukti yang terhubung dengan indikator ini. Mengubah status menjadi "Tidak Ada" akan menghapus keterkaitan file bukti tersebut. Lanjutkan?`,
+          confirmText: 'Ya, Hapus Bukti & Ubah',
+          cancelText: 'Batal',
+          onConfirm: async () => {
+            for (const fid of item.fileIds) {
+              delete appState.files[fid];
+              await dbDelete(STORE_FILES, fid);
+            }
+            item.fileIds = [];
+            item.jenisNama = '';
+            item.sumberPeriode = '';
+            item.isiKeterangan = '';
+            item.status = 'Tidak Ada';
+            persistRecord(rec, true);
+            renderApp();
+          }
+        });
+        return;
+      }
+
+      item.status = newStatus;
+      persistRecord(rec, false);
+      renderApp();
+    }
+
+    function updateEvidenceField(recId, indNo, field, value) {
+      const rec = appState.records[recId];
+      if (!rec || !rec.items[indNo]) return;
+      rec.items[indNo][field] = value;
+      persistRecord(rec, false);
+    }
+
+    async function handleEvidenceFileUpload(event, recId, indNo) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      const rec = appState.records[recId];
+      if (!rec || !rec.items[indNo]) return;
+
+      const allowedExts = ['JPG', 'JPEG', 'PNG', 'PDF', 'DOC', 'DOCX', 'XLS', 'XLSX', 'PPT', 'PPTX'];
+      let uploadedCount = 0;
+
+      for (const file of files) {
+        const ext = (file.name.split('.').pop() || '').toUpperCase();
+        if (!allowedExts.includes(ext)) {
+          showToast(`Format file ${file.name} tidak didukung.`, 'error');
+          continue;
+        }
+        const dataUrl = await readFileAsDataUrl(file);
+        const fileId = `file_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        const isImage = ['JPG', 'JPEG', 'PNG'].includes(ext);
+
+        const fileObj = {
+          id: fileId,
+          recordId: recId,
+          informant: rec.informant,
+          dataType: rec.type,
+          indicatorNo: indNo,
+          name: file.name,
+          mimeType: file.type,
+          size: file.size,
+          ext,
+          isImage,
+          dataUrl,
+          uploadedAt: new Date().toISOString()
+        };
+
+        appState.files[fileId] = fileObj;
+        await dbPut(STORE_FILES, fileObj);
+        rec.items[indNo].fileIds.push(fileId);
+        uploadedCount++;
+      }
+
+      if (uploadedCount > 0) {
+        persistRecord(rec, false);
+        showToast(`${uploadedCount} file bukti berhasil diunggah.`, 'success');
+        renderApp();
+      }
+    }
+
+    function removeEvidenceFile(recId, indNo, fileId) {
+      showConfirmDialog({
+        title: 'Hapus File Lampiran?',
+        message: 'File bukti ini akan dihapus permanen dari indikator ini. Lanjutkan?',
+        confirmText: 'Ya, Hapus File',
+        onConfirm: async () => {
+          const rec = appState.records[recId];
+          if (rec && rec.items[indNo]) {
+            rec.items[indNo].fileIds = rec.items[indNo].fileIds.filter(id => id !== fileId);
+            persistRecord(rec, false);
+          }
+          delete appState.files[fileId];
+          await dbDelete(STORE_FILES, fileId);
+          showToast('File lampiran berhasil dihapus.', 'info');
+          renderApp();
+        }
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
+    }
+
+    function renderFormReviewStep(rec) {
+      const prog = getRecordProgress(rec);
+      return `
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-[#073B70]">Tinjauan Akhir Isian Formulir</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Periksa kembali kelengkapan data sebelum menekan tombol Simpan dan Selesaikan.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#F58220]/15 text-[#D96B0E] text-xs font-extrabold">
+              Terisi ${prog.filled} / ${prog.total} (${prog.pct}%)
+            </span>
+          </div>
+
+          <!-- Identity Summary -->
+          <div class="bg-[#F4F6F9] rounded-xl p-4 space-y-1.5 text-xs">
+            <p class="font-bold text-[#073B70] uppercase tracking-wider mb-2">Ringkasan Identitas</p>
+            ${Object.entries(rec.identity).map(([k, v]) => `
+              <div class="flex justify-between gap-4 border-b border-slate-200/60 pb-1 last:border-b-0">
+                <span class="text-slate-500 capitalize">${escapeHtml(k.replace(/([A-Z])/g, ' $1'))}</span>
+                <span class="font-semibold text-slate-800 text-right">${escapeHtml(v || '-')}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Items Summary -->
+          <div class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+            ${rec.type === 'wawancara' ? (() => {
+              const qs = rec.informant === 'KS' ? INTERVIEW_KS_QUESTIONS : INTERVIEW_TEACHER_QUESTIONS;
+              return qs.map(q => {
+                const ans = (rec.answers[q.no] || '').trim();
+                return `
+                  <div class="p-3 rounded-xl border ${ans ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'}">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-[#073B70]">Pertanyaan ${String(q.no).padStart(2, '0')}</span>
+                      <span class="text-[11px] font-semibold ${ans ? 'text-emerald-700' : 'text-amber-600'}">
+                        ${ans ? 'Terisi' : 'Belum diisi'}
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-700 font-medium mt-1">${escapeHtml(q.question)}</p>
+                    <p class="text-xs text-slate-600 mt-1.5 italic">${ans ? escapeHtml(ans) : '(Belum ada jawaban)'}</p>
+                  </div>
+                `;
+              }).join('');
+            })() : (() => {
+              const list = rec.type === 'dokumentasi' ? DOCUMENTATION_INDICATORS : OBSERVATION_INDICATORS;
+              return list.map(ind => {
+                const it = rec.items[ind.no] || {};
+                const status = it.status || 'Belum dipilih';
+                const fileCount = (it.fileIds || []).length;
+                return `
+                  <div class="p-3 rounded-xl border ${it.status ? 'border-slate-200 bg-slate-50/60' : 'border-amber-200 bg-amber-50/30'}">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-[#073B70]">Indikator ${String(ind.no).padStart(2, '0')}</span>
+                      <span class="px-2 py-0.5 rounded text-[11px] font-bold ${
+                        it.status === 'Ada'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : it.status === 'Tidak Ada'
+                          ? 'bg-rose-100 text-rose-800'
+                          : 'bg-slate-200 text-slate-600'
+                      }">
+                        ${escapeHtml(status)} ${it.status === 'Ada' ? `(${fileCount} file)` : ''}
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-700 mt-1">${escapeHtml(ind.indicator)}</p>
+                  </div>
+                `;
+              }).join('');
+            })()}
+          </div>
+        </div>
+      `;
+    }
+
+    function finishAndSaveForm(recId) {
+      const rec = appState.records[recId];
+      if (!rec) return;
+      rec.completed = true;
+      persistRecord(rec, true);
+      navigateTo('isi-data');
+    }
+
+    // -----------------------------------------------------------------------
+    // 8D. HALAMAN PANDUAN PENGGUNAAN
+    // -----------------------------------------------------------------------
+    function renderPanduan() {
+      const steps = [
+        {
+          no: '01',
+          title: 'Mulai dari Beranda / Cover Tesis',
+          desc: 'Tekan tombol utama "ISI DATA PENELITIAN" pada halaman Beranda untuk masuk ke pemilihan informan penelitian.'
+        },
+        {
+          no: '02',
+          title: 'Pilih Informan & Jenis Instrumen',
+          desc: 'Pilih Kepala Sekolah (KS), Guru Kelas IV (G4), Guru Kelas V (G5), Guru Kelas VI (G6), atau Dokumentasi Sekolah (D-S). Observasi hanya muncul untuk G4, G5, dan G6.'
+        },
+        {
+          no: '03',
+          title: 'Pengisian Bertahap Seperti Google Forms',
+          desc: 'Isi identitas terlebih dahulu, lalu tekan "Selanjutnya" untuk mengisi setiap komponen penelitian. Semua jawaban tersimpan otomatis saat Anda mengetik.'
+        },
+        {
+          no: '04',
+          title: 'Ketentuan Bukti Dokumentasi & Observasi',
+          desc: 'Pilih status "Ada" untuk mengisi Jenis/nama, Sumber/periode, Isi/keterangan, serta mengunggah satu atau beberapa foto/dokumen. Pilih "Tidak Ada" jika bukti tidak tersedia.'
+        },
+        {
+          no: '05',
+          title: 'Pemeriksaan & Ekspor Word / PDF di Halaman Admin',
+          desc: 'Masuk ke portal Admin di pojok kanan atas untuk memeriksa seluruh isian, melihat galeri foto, pratinjau arsip PDF, mengubah logo, serta mengunduh laporan Word (.docx) dan PDF.'
+        }
+      ];
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-4">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs">
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#073B70]">Panduan Pengumpulan Data Penelitian</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Petunjuk penggunaan aplikasi pengumpulan data tesis di SD Muhammadiyah Pringsewu.
+            </p>
+
+            <div class="mt-5 space-y-3.5">
+              ${steps.map(s => `
+                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200/60">
+                  <span class="w-8 h-8 rounded-xl bg-[#073B70] text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                    ${s.no}
+                  </span>
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">${escapeHtml(s.title)}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${escapeHtml(s.desc)}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 8E. HALAMAN INFORMASI PENELITIAN
+    // -----------------------------------------------------------------------
+    function renderInformasi() {
+      return `
+        <div class="max-w-3xl mx-auto space-y-4">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-2xs">
+            <div class="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-slate-100">
+              <div class="shrink-0">
+                ${getUmpriLogoSVG('w-20 h-20', 'rounded-xl')}
+              </div>
+              <div class="text-center sm:text-left">
+                <span class="px-2.5 py-1 rounded-full bg-[#F58220]/15 text-[#D96B0E] text-xs font-bold">
+                  Identitas Akademik Penelitian
+                </span>
+                <h2 class="text-base sm:text-lg font-extrabold text-[#073B70] mt-2 leading-snug">
+                  ${escapeHtml(RESEARCH_META.title)}
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHtml(RESEARCH_META.location)}</p>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-2xl bg-[#F4F6F9]">
+                <p class="text-xs text-slate-500">Nama Peneliti</p>
+                <p class="font-bold text-slate-900 mt-0.5">${escapeHtml(RESEARCH_META.researcher)}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#F4F6F9]">
+                <p class="text-xs text-slate-500">Nomor Induk Mahasiswa (NIM)</p>
+                <p class="font-bold text-[#073B70] mt-0.5">${escapeHtml(RESEARCH_META.nim)}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#F4F6F9]">
+                <p class="text-xs text-slate-500">Program Studi</p>
+                <p class="font-bold text-slate-900 mt-0.5">${escapeHtml(RESEARCH_META.program)}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#F4F6F9]">
+                <p class="text-xs text-slate-500">Perguruan Tinggi</p>
+                <p class="font-bold text-[#073B70] mt-0.5">${escapeHtml(RESEARCH_META.university)}</p>
+              </div>
+            </div>
+
+            <div class="mt-6 p-4 rounded-2xl border border-slate-200 bg-slate-50/70 text-xs text-slate-600 leading-relaxed">
+              <strong>Sumber Instrumen:</strong> Lembar Pengumpulan Data — Wawancara, Observasi, dan Dokumentasi Penelitian Ekosistem Digital Pembelajaran Guru di SD Muhammadiyah Pringsewu (Tahun 2026). Seluruh redaksi pertanyaan dan indikator dipertahankan sesuai naskah instrumen asli.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 9. ADMIN PORTAL (LOGIN, DASHBOARD, DATA INFORMAN, GALERI, ARSIP, EKSPOR)
+     *************************************************************************/
+    function renderAdminLogin() {
+      return `
+        <div class="max-w-md mx-auto">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+            <div class="text-center mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-[#073B70] text-white flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6 text-[#F58220]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-extrabold text-[#073B70]">Login Halaman Admin</h2>
+              <p class="text-xs text-slate-500 mt-1">Masukkan kata sandi peneliti untuk mengelola dan mengekspor data.</p>
+            </div>
+
+            <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi Admin</label>
+                <input
+                  id="admin-password-input"
+                  type="password"
+                  required
+                  placeholder="Masukkan kata sandi admin..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#073B70] focus:ring-2 focus:ring-[#073B70]/15 outline-none text-sm"
+                />
+                <p class="text-[11px] text-slate-400 mt-1.5">Sandi default peneliti: <code class="font-bold text-slate-600">umpri2026</code></p>
+              </div>
+              <button
+                type="submit"
+                class="cursor-pointer w-full py-3.5 px-5 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white font-bold text-sm shadow-sm transition"
+              >
+                Masuk ke Panel Admin
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('admin-password-input');
+      const val = (input ? input.value : '').trim();
+      const storedPass = localStorage.getItem('umpri_admin_password') || ADMIN_PASSWORD_DEFAULT;
+      if (val === storedPass || val === ADMIN_PASSWORD_DEFAULT) {
+        appState.isAdminAuthenticated = true;
+        sessionStorage.setItem('umpri_admin_auth', 'true');
+        showToast('Login admin berhasil.', 'success');
+        navigateTo('admin', { adminTab: 'dashboard' });
+      } else {
+        showToast('Kata sandi admin tidak sesuai.', 'error');
+      }
+    }
+
+    function logoutAdmin() {
+      appState.isAdminAuthenticated = false;
+      sessionStorage.removeItem('umpri_admin_auth');
+      showToast('Anda telah keluar dari panel admin.', 'info');
+      navigateTo('beranda');
+    }
+
+    function renderAdminPortal() {
+      const tabs = [
+        { id: 'dashboard', label: 'Dashboard' },
+        { id: 'informan', label: 'Data Informan' },
+        { id: 'galeri', label: 'Galeri Foto' },
+        { id: 'arsip', label: 'Arsip Dokumen' },
+        { id: 'ekspor', label: 'Ekspor Hasil' }
+      ];
+
+      let tabContent = '';
+      if (appState.adminTab === 'dashboard') tabContent = renderAdminDashboard();
+      else if (appState.adminTab === 'informan') tabContent = renderAdminDataInforman();
+      else if (appState.adminTab === 'galeri') tabContent = renderAdminGaleriFoto();
+      else if (appState.adminTab === 'arsip') tabContent = renderAdminArsipDokumen();
+      else if (appState.adminTab === 'ekspor') tabContent = renderAdminEksporHasil();
+
+      return `
+        <div class="space-y-5">
+          <!-- Admin Sub-Navigation Bar -->
+          <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+              ${tabs.map(t => `
+                <button
+                  onclick="navigateTo('admin', { adminTab: '${t.id}' })"
+                  class="cursor-pointer px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+                    appState.adminTab === t.id
+                      ? 'bg-[#073B70] text-white shadow-2xs'
+                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                  }"
+                >
+                  ${escapeHtml(t.label)}
+                </button>
+              `).join('')}
+            </div>
+            <button
+              onclick="logoutAdmin()"
+              class="cursor-pointer px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition"
+            >
+              Keluar Admin
+            </button>
+          </div>
+
+          <!-- Active Admin View -->
+          <div>${tabContent}</div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 9A. ADMIN DASHBOARD (+ UBAH LOGO & BACKUP JSON)
+    // -----------------------------------------------------------------------
+    function renderAdminDashboard() {
+      const stats = getGlobalStats();
+      return `
+        <div class="space-y-5">
+          <!-- Progress Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs">
+              <span class="text-xs font-bold text-[#073B70] uppercase tracking-wider">Progres Wawancara</span>
+              <div class="flex items-end justify-between mt-2">
+                <p class="text-3xl font-extrabold text-[#073B70]">${stats.wawancara.pct}%</p>
+                <p class="text-xs font-semibold text-slate-500">${stats.wawancara.filled} / ${stats.wawancara.total} Pertanyaan</p>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
+                <div class="h-full bg-[#073B70]" style="width: ${stats.wawancara.pct}%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs">
+              <span class="text-xs font-bold text-[#F58220] uppercase tracking-wider">Progres Dokumentasi</span>
+              <div class="flex items-end justify-between mt-2">
+                <p class="text-3xl font-extrabold text-[#F58220]">${stats.dokumentasi.pct}%</p>
+                <p class="text-xs font-semibold text-slate-500">${stats.dokumentasi.filled} / ${stats.dokumentasi.total} Indikator</p>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
+                <div class="h-full bg-[#F58220]" style="width: ${stats.dokumentasi.pct}%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs">
+              <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Progres Observasi</span>
+              <div class="flex items-end justify-between mt-2">
+                <p class="text-3xl font-extrabold text-emerald-700">${stats.observasi.pct}%</p>
+                <p class="text-xs font-semibold text-slate-500">${stats.observasi.filled} / ${stats.observasi.total} Indikator</p>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
+                <div class="h-full bg-emerald-600" style="width: ${stats.observasi.pct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Media Counts -->
+          <div class="grid grid-cols-2 gap-4">
+            <div onclick="navigateTo('admin', { adminTab: 'galeri' })" class="cursor-pointer bg-white hover:border-[#F58220] rounded-2xl p-5 border border-slate-200/80 shadow-2xs transition">
+              <p class="text-xs font-semibold text-slate-500">Jumlah Foto Bukti</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${stats.photoCount} <span class="text-sm font-semibold text-slate-400">Foto</span></p>
+            </div>
+            <div onclick="navigateTo('admin', { adminTab: 'arsip' })" class="cursor-pointer bg-white hover:border-[#073B70] rounded-2xl p-5 border border-slate-200/80 shadow-2xs transition">
+              <p class="text-xs font-semibold text-slate-500">Jumlah Dokumen Bukti</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${stats.docCount} <span class="text-sm font-semibold text-slate-400">File</span></p>
+            </div>
+          </div>
+
+          <!-- Ubah Logo Aplikasi & Cover Tesis -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs">
+            <h3 class="text-sm sm:text-base font-extrabold text-[#073B70]">Ubah Logo Aplikasi &amp; Cover Tesis</h3>
+            <p class="text-xs text-slate-500 mt-1">
+              Unggah logo resmi UMPRI (disarankan format PNG/SVG transparan) agar tampil pada header atas, halaman cover tesis digital, dan halaman informasi.
+            </p>
+
+            <div class="mt-4 flex flex-col sm:flex-row items-center gap-5">
+              <div class="w-24 h-24 rounded-2xl bg-[#073B70] p-2.5 flex items-center justify-center shrink-0 border border-slate-200">
+                ${getUmpriLogoSVG('w-16 h-16', '')}
+              </div>
+              <div class="flex-1 space-y-2.5 text-center sm:text-left">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                  <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold shadow-2xs transition">
+                    <span>Pilih &amp; Unggah Logo Baru</span>
+                    <input type="file" accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml" onchange="handleAdminLogoUpload(event)" class="hidden" />
+                  </label>
+                  ${appState.customLogo ? `
+                    <button
+                      type="button"
+                      onclick="resetAdminLogo()"
+                      class="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+                    >
+                      Kembalikan Logo Default
+                    </button>
+                  ` : ''}
+                </div>
+                <p class="text-[11px] text-slate-400">
+                  Mendukung PNG transparan, SVG, WEBP, JPG, atau JPEG. Logo di header tampil otomatis tanpa bingkai lingkaran.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backup & Restore Database JSON (Portabilitas Vercel) -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs">
+            <h3 class="text-sm sm:text-base font-extrabold text-[#073B70]">Cadangkan &amp; Pulihkan Data Penelitian (.json)</h3>
+            <p class="text-xs text-slate-500 mt-1">
+              Unduh cadangan seluruh jawaban dan lampiran atau pulihkan data saat berpindah perangkat.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onclick="exportBackupJson()"
+                class="cursor-pointer px-4 py-2.5 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition"
+              >
+                Unduh Cadangan (.json)
+              </button>
+              <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 transition">
+                <span>Pulihkan dari File (.json)</span>
+                <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleAdminLogoUpload(event) {
+      const file = (event.target.files || [])[0];
+      if (!file) return;
+      try {
+        const dataUrl = await readFileAsDataUrl(file);
+        localStorage.setItem('umpri_custom_logo', dataUrl);
+        appState.customLogo = dataUrl;
+        updateBrowserFavicon();
+        showToast('Logo aplikasi berhasil diperbarui.', 'success');
+        renderApp();
+      } catch (e) {
+        showToast('Gagal memuat file logo.', 'error');
+      }
+    }
+
+    function resetAdminLogo() {
+      showConfirmDialog({
+        title: 'Kembalikan Logo Default?',
+        message: 'Logo kustom akan dihapus dan dikembalikan ke lambang vektor UMPRI bawaan.',
+        confirmText: 'Ya, Kembalikan',
+        onConfirm: () => {
+          localStorage.removeItem('umpri_custom_logo');
+          appState.customLogo = null;
+          updateBrowserFavicon();
+          showToast('Logo dikembalikan ke default.', 'info');
+          renderApp();
+        }
+      });
+    }
+
+    function exportBackupJson() {
+      const payload = {
+        app: 'Instrumen Penelitian Tesis Solehan UMPRI',
+        exportedAt: new Date().toISOString(),
+        customLogo: appState.customLogo,
+        records: appState.records,
+        files: appState.files
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_Penelitian_Solehan_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('File cadangan JSON berhasil diunduh.', 'success');
+    }
+
+    async function importBackupJson(event) {
+      const file = (event.target.files || [])[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || !parsed.records) {
+          showToast('Format file cadangan JSON tidak valid.', 'error');
+          return;
+        }
+        for (const rec of Object.values(parsed.records)) {
+          appState.records[rec.id] = rec;
+          await dbPut(STORE_RECORDS, rec);
+        }
+        if (parsed.files) {
+          for (const f of Object.values(parsed.files)) {
+            appState.files[f.id] = f;
+            await dbPut(STORE_FILES, f);
+          }
+        }
+        if (parsed.customLogo) {
+          appState.customLogo = parsed.customLogo;
+          localStorage.setItem('umpri_custom_logo', parsed.customLogo);
+          updateBrowserFavicon();
+        }
+        showToast('Data penelitian berhasil dipulihkan dari cadangan.', 'success');
+        renderApp();
+      } catch (e) {
+        showToast('Gagal membaca file cadangan JSON.', 'error');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 9B. ADMIN DATA INFORMAN (PERIKSA & EDIT DATA)
+    // -----------------------------------------------------------------------
+    function renderAdminDataInforman() {
+      const keys = ['KS', 'G4', 'G5', 'G6', 'D-S'];
+      const activeCode = appState.adminSelectedInformant || 'KS';
+      const inf = INFORMANTS[activeCode];
+
+      const recW = inf.hasInterview ? appState.records[`wawancara_${activeCode}`] : null;
+      const recD = inf.hasDocumentation ? appState.records[`dokumentasi_${activeCode}`] : null;
+      const recO = inf.hasObservation ? appState.records[`observasi_${activeCode}`] : null;
+
+      return `
+        <div class="space-y-4">
+          <!-- Informant Selector Tabs -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">Pilih Informan untuk Diperiksa / Diedit</p>
+            <div class="flex flex-wrap gap-2">
+              ${keys.map(code => `
+                <button
+                  onclick="appState.adminSelectedInformant='${code}'; renderApp();"
+                  class="cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                    activeCode === code
+                      ? 'bg-[#F58220] text-white shadow-2xs'
+                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                  }"
+                >
+                  ${escapeHtml(INFORMANTS[code].shortLabel)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Relevant Data Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${recW ? (() => {
+              const prog = getRecordProgress(recW);
+              return `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex flex-col justify-between gap-4">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#073B70] text-white text-[11px] font-bold">Wawancara (${escapeHtml(activeCode)})</span>
+                    <h4 class="text-base font-extrabold text-slate-900 mt-2.5">${escapeHtml(recW.identity.namaInforman || 'Nama belum diisi')}</h4>
+                    <p class="text-xs text-slate-500 mt-1">Tanggal: ${escapeHtml(recW.identity.tanggalWawancara || '-')}</p>
+                    <p class="text-xs font-bold text-[#073B70] mt-2">Terisi: ${prog.filled}/${prog.total} Pertanyaan (${prog.pct}%)</p>
+                  </div>
+                  <button
+                    onclick="startInstrumentForm('${activeCode}', 'wawancara')"
+                    class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition"
+                  >
+                    Periksa &amp; Edit Wawancara
+                  </button>
+                </div>
+              `;
+            })() : ''}
+
+            ${recD ? (() => {
+              const prog = getRecordProgress(recD);
+              return `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex flex-col justify-between gap-4">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#F58220] text-white text-[11px] font-bold">Dokumentasi (${escapeHtml(recD.docCode)})</span>
+                    <h4 class="text-base font-extrabold text-slate-900 mt-2.5">${escapeHtml(recD.identity.kodeTerkait)}</h4>
+                    <p class="text-xs text-slate-500 mt-1">Tanggal: ${escapeHtml(recD.identity.hariTanggal || '-')}</p>
+                    <p class="text-xs font-bold text-[#F58220] mt-2">Terisi: ${prog.filled}/${prog.total} Indikator (${prog.pct}%)</p>
+                  </div>
+                  <button
+                    onclick="startInstrumentForm('${activeCode}', 'dokumentasi')"
+                    class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition"
+                  >
+                    Periksa &amp; Edit Dokumentasi
+                  </button>
+                </div>
+              `;
+            })() : ''}
+
+            ${recO ? (() => {
+              const prog = getRecordProgress(recO);
+              return `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex flex-col justify-between gap-4">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">Observasi (${escapeHtml(recO.obsCode)})</span>
+                    <h4 class="text-base font-extrabold text-slate-900 mt-2.5">${escapeHtml(recO.identity.namaGuru || 'Nama guru belum diisi')}</h4>
+                    <p class="text-xs text-slate-500 mt-1">Mapel: ${escapeHtml(recO.identity.mataPelajaranMateri || '-')}</p>
+                    <p class="text-xs font-bold text-emerald-700 mt-2">Terisi: ${prog.filled}/${prog.total} Indikator (${prog.pct}%)</p>
+                  </div>
+                  <button
+                    onclick="startInstrumentForm('${activeCode}', 'observasi')"
+                    class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition"
+                  >
+                    Periksa &amp; Edit Observasi
+                  </button>
+                </div>
+              `;
+            })() : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 9C. ADMIN GALERI FOTO
+    // -----------------------------------------------------------------------
+    function renderAdminGaleriFoto() {
+      const photos = Object.values(appState.files).filter(f => {
+        if (!f.isImage) return false;
+        if (appState.galleryFilterInformant !== 'ALL' && f.informant !== appState.galleryFilterInformant) return false;
+        if (appState.galleryFilterType !== 'ALL' && f.dataType !== appState.galleryFilterType) return false;
+        return true;
+      });
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-[#073B70]">Galeri Foto Bukti Penelitian</h3>
+              <p class="text-xs text-slate-500">Total ditampilkan: ${photos.length} foto</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select
+                onchange="appState.galleryFilterInformant=this.value; renderApp();"
+                class="cursor-pointer px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white"
+              >
+                <option value="ALL" ${appState.galleryFilterInformant === 'ALL' ? 'selected' : ''}>Semua Informan</option>
+                <option value="KS" ${appState.galleryFilterInformant === 'KS' ? 'selected' : ''}>KS</option>
+                <option value="G4" ${appState.galleryFilterInformant === 'G4' ? 'selected' : ''}>G4</option>
+                <option value="G5" ${appState.galleryFilterInformant === 'G5' ? 'selected' : ''}>G5</option>
+                <option value="G6" ${appState.galleryFilterInformant === 'G6' ? 'selected' : ''}>G6</option>
+                <option value="D-S" ${appState.galleryFilterInformant === 'D-S' ? 'selected' : ''}>Sekolah (D-S)</option>
+              </select>
+              <select
+                onchange="appState.galleryFilterType=this.value; renderApp();"
+                class="cursor-pointer px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white"
+              >
+                <option value="ALL" ${appState.galleryFilterType === 'ALL' ? 'selected' : ''}>Semua Jenis Data</option>
+                <option value="dokumentasi" ${appState.galleryFilterType === 'dokumentasi' ? 'selected' : ''}>Dokumentasi</option>
+                <option value="observasi" ${appState.galleryFilterType === 'observasi' ? 'selected' : ''}>Observasi</option>
+              </select>
+            </div>
+          </div>
+
+          ${photos.length === 0 ? `
+            <div class="bg-white rounded-2xl p-10 border border-slate-200/80 text-center text-sm text-slate-500">
+              Belum ada foto bukti yang sesuai dengan filter.
+            </div>
+          ` : `
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
+              ${photos.map(p => `
+                <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs flex flex-col">
+                  <div onclick="openFilePreviewModal('${p.id}')" class="cursor-pointer aspect-square bg-slate-100 overflow-hidden relative group">
+                    <img src="${p.dataUrl}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-200" />
+                    <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#073B70]/90 text-white text-[10px] font-bold">
+                      ${escapeHtml(p.informant)} #${p.indicatorNo}
+                    </span>
+                  </div>
+                  <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+                    <p class="text-xs font-bold text-slate-800 truncate" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</p>
+                    <div class="flex items-center gap-1.5">
+                      <button
+                        onclick="downloadStoredFile('${p.id}')"
+                        class="cursor-pointer flex-1 py-1.5 px-2 rounded-lg bg-[#073B70] hover:bg-[#05294F] text-white text-[11px] font-bold transition"
+                      >
+                        Unduh
+                      </button>
+                      <button
+                        onclick="adminDeleteFile('${p.id}')"
+                        class="cursor-pointer py-1.5 px-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition"
+                      >
+                        Hapus
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function adminDeleteFile(fileId) {
+      const file = appState.files[fileId];
+      if (!file) return;
+      showConfirmDialog({
+        title: 'Hapus File dari Basis Data?',
+        message: `File "${file.name}" akan dihapus permanen dan dilepaskan dari indikator #${file.indicatorNo} (${file.informant}).`,
+        confirmText: 'Ya, Hapus Permanen',
+        onConfirm: async () => {
+          const rec = appState.records[file.recordId];
+          if (rec && rec.items && rec.items[file.indicatorNo]) {
+            rec.items[file.indicatorNo].fileIds = (rec.items[file.indicatorNo].fileIds || []).filter(id => id !== fileId);
+            persistRecord(rec, false);
+          }
+          delete appState.files[fileId];
+          await dbDelete(STORE_FILES, fileId);
+          showToast('File berhasil dihapus.', 'info');
+          renderApp();
+        }
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 9D. ADMIN ARSIP DOKUMEN (WITH PDF PREVIEW)
+    // -----------------------------------------------------------------------
+    function renderAdminArsipDokumen() {
+      const docs = Object.values(appState.files).filter(f => {
+        if (f.isImage) return false;
+        if (appState.archiveFilterInformant !== 'ALL' && f.informant !== appState.archiveFilterInformant) return false;
+        if (appState.archiveFilterExt !== 'ALL' && f.ext !== appState.archiveFilterExt) return false;
+        return true;
+      });
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-[#073B70]">Arsip Dokumen Penelitian</h3>
+              <p class="text-xs text-slate-500">Total ditampilkan: ${docs.length} dokumen</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select
+                onchange="appState.archiveFilterInformant=this.value; renderApp();"
+                class="cursor-pointer px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white"
+              >
+                <option value="ALL" ${appState.archiveFilterInformant === 'ALL' ? 'selected' : ''}>Semua Informan</option>
+                <option value="KS" ${appState.archiveFilterInformant === 'KS' ? 'selected' : ''}>KS</option>
+                <option value="G4" ${appState.archiveFilterInformant === 'G4' ? 'selected' : ''}>G4</option>
+                <option value="G5" ${appState.archiveFilterInformant === 'G5' ? 'selected' : ''}>G5</option>
+                <option value="G6" ${appState.archiveFilterInformant === 'G6' ? 'selected' : ''}>G6</option>
+                <option value="D-S" ${appState.archiveFilterInformant === 'D-S' ? 'selected' : ''}>Sekolah (D-S)</option>
+              </select>
+              <select
+                onchange="appState.archiveFilterExt=this.value; renderApp();"
+                class="cursor-pointer px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white"
+              >
+                <option value="ALL" ${appState.archiveFilterExt === 'ALL' ? 'selected' : ''}>Semua Format</option>
+                <option value="PDF" ${appState.archiveFilterExt === 'PDF' ? 'selected' : ''}>PDF</option>
+                <option value="DOC" ${appState.archiveFilterExt === 'DOC' ? 'selected' : ''}>DOC</option>
+                <option value="DOCX" ${appState.archiveFilterExt === 'DOCX' ? 'selected' : ''}>DOCX</option>
+                <option value="XLS" ${appState.archiveFilterExt === 'XLS' ? 'selected' : ''}>XLS</option>
+                <option value="XLSX" ${appState.archiveFilterExt === 'XLSX' ? 'selected' : ''}>XLSX</option>
+                <option value="PPT" ${appState.archiveFilterExt === 'PPT' ? 'selected' : ''}>PPT</option>
+                <option value="PPTX" ${appState.archiveFilterExt === 'PPTX' ? 'selected' : ''}>PPTX</option>
+              </select>
+            </div>
+          </div>
+
+          ${docs.length === 0 ? `
+            <div class="bg-white rounded-2xl p-10 border border-slate-200/80 text-center text-sm text-slate-500">
+              Belum ada arsip dokumen yang sesuai dengan filter.
+            </div>
+          ` : `
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs divide-y divide-slate-100">
+              ${docs.map(d => `
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-xl bg-[#073B70]/10 text-[#073B70] font-extrabold text-xs flex items-center justify-center shrink-0">
+                      ${escapeHtml(d.ext)}
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(d.name)}</p>
+                      <p class="text-xs text-slate-500 mt-0.5">
+                        Informan: <strong>${escapeHtml(d.informant)}</strong> • ${escapeHtml(capitalize(d.dataType))} Indikator #${d.indicatorNo} • ${formatBytes(d.size)}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    ${d.ext === 'PDF' ? `
+                      <button
+                        onclick="openFilePreviewModal('${d.id}')"
+                        class="cursor-pointer px-3 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition"
+                      >
+                        Pratinjau PDF
+                      </button>
+                    ` : ''}
+                    <button
+                      onclick="downloadStoredFile('${d.id}')"
+                      class="cursor-pointer px-3 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition"
+                    >
+                      Unduh
+                    </button>
+                    <button
+                      onclick="adminDeleteFile('${d.id}')"
+                      class="cursor-pointer px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 9E. ADMIN EKSPOR HASIL (WORD .DOCX & PDF FORMAL)
+    // -----------------------------------------------------------------------
+    function renderAdminEksporHasil() {
+      const informantTargets = [
+        { code: 'KS', label: 'Kepala Sekolah (KS) — Wawancara & Dokumentasi' },
+        { code: 'G4', label: 'Guru Kelas IV (G4) — Wawancara, Dokumentasi & Observasi' },
+        { code: 'G5', label: 'Guru Kelas V (G5) — Wawancara, Dokumentasi & Observasi' },
+        { code: 'G6', label: 'Guru Kelas VI (G6) — Wawancara, Dokumentasi & Observasi' },
+        { code: 'D-S', label: 'Sekolah (D-S) — Dokumentasi Sekolah' }
+      ];
+
+      return `
+        <div class="space-y-5">
+          <!-- 1. Ekspor Per Informan & Seluruh Informan -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
+            <div>
+              <h3 class="text-base font-extrabold text-[#073B70]">1. Ekspor Laporan Lengkap Per Informan &amp; Seluruh Informan</h3>
+              <p class="text-xs text-slate-500 mt-1">
+                Susunan: Halaman Identitas Informan, A. Hasil Wawancara, B. Hasil Dokumentasi, dan C. Hasil Observasi (khusus guru, dengan ruang kosong Hasil Pengamatan).
+              </p>
+            </div>
+
+            <div class="divide-y divide-slate-100 border border-slate-200/80 rounded-2xl overflow-hidden">
+              ${informantTargets.map(t => `
+                <div class="p-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <span class="px-2 py-0.5 rounded bg-[#073B70]/10 text-[#073B70] text-xs font-extrabold">${escapeHtml(t.code)}</span>
+                    <p class="text-sm font-bold text-slate-800 mt-1">${escapeHtml(t.label)}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button
+                      onclick="runExport({ scope: 'informant', informant: '${t.code}', format: 'docx' })"
+                      class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition"
+                    >
+                      Word (.docx)
+                    </button>
+                    <button
+                      onclick="runExport({ scope: 'informant', informant: '${t.code}', format: 'pdf' })"
+                      class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition"
+                    >
+                      PDF (.pdf)
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+
+              <!-- Seluruh Informan -->
+              <div class="p-4 bg-[#F4F6F9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="px-2 py-0.5 rounded bg-[#F58220] text-white text-xs font-extrabold">LENGKAP</span>
+                  <p class="text-sm font-extrabold text-[#073B70] mt-1">Ekspor Seluruh Informan (KS, G4, G5, G6, D-S)</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    onclick="runExport({ scope: 'all', format: 'docx' })"
+                    class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition"
+                  >
+                    Word (.docx)
+                  </button>
+                  <button
+                    onclick="runExport({ scope: 'all', format: 'pdf' })"
+                    class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition"
+                  >
+                    PDF (.pdf)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Ekspor Berdasarkan Jenis Pengumpulan Data -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
+            <div>
+              <h3 class="text-base font-extrabold text-[#073B70]">2. Ekspor Berdasarkan Jenis Pengumpulan Data</h3>
+              <p class="text-xs text-slate-500 mt-1">
+                Unduh kompilasi khusus Wawancara, Dokumentasi, atau Observasi dalam format Word (.docx) dan PDF.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl border border-slate-200 space-y-3">
+                <h4 class="text-sm font-extrabold text-[#073B70]">Ekspor Wawancara</h4>
+                <p class="text-xs text-slate-500">Seluruh hasil wawancara KS, G4, G5, dan G6.</p>
+                <div class="flex items-center gap-2">
+                  <button onclick="runExport({ scope: 'type', type: 'wawancara', format: 'docx' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold">Word</button>
+                  <button onclick="runExport({ scope: 'type', type: 'wawancara', format: 'pdf' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold">PDF</button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl border border-slate-200 space-y-3">
+                <h4 class="text-sm font-extrabold text-[#F58220]">Ekspor Dokumentasi</h4>
+                <p class="text-xs text-slate-500">Seluruh hasil dokumentasi D-KS, D-G4, D-G5, D-G6, dan D-S.</p>
+                <div class="flex items-center gap-2">
+                  <button onclick="runExport({ scope: 'type', type: 'dokumentasi', format: 'docx' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold">Word</button>
+                  <button onclick="runExport({ scope: 'type', type: 'dokumentasi', format: 'pdf' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold">PDF</button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl border border-slate-200 space-y-3">
+                <h4 class="text-sm font-extrabold text-emerald-700">Ekspor Observasi</h4>
+                <p class="text-xs text-slate-500">Seluruh hasil observasi O-G4, O-G5, dan O-G6 (+ ruang Hasil Pengamatan).</p>
+                <div class="flex items-center gap-2">
+                  <button onclick="runExport({ scope: 'type', type: 'observasi', format: 'docx' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold">Word</button>
+                  <button onclick="runExport({ scope: 'type', type: 'observasi', format: 'pdf' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold">PDF</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 10. WORD (.DOCX) & PDF EXPORT GENERATORS
+     *************************************************************************/
+    function dataUrlToUint8Array(dataUrl) {
+      const base64 = dataUrl.split(',')[1];
+      const binary = atob(base64);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function getImageDimensions(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve({ width: img.naturalWidth || 400, height: img.naturalHeight || 300 });
+        img.onerror = () => resolve({ width: 400, height: 300 });
+        img.src = dataUrl;
+      });
+    }
+
+    async function runExport({ scope, informant = null, type = null, format = 'docx' }) {
+      showToast(`Menyiapkan dokumen ${format.toUpperCase()}, mohon tunggu...`, 'info');
+      try {
+        const targetCodes = scope === 'informant'
+          ? [informant]
+          : ['KS', 'G4', 'G5', 'G6', 'D-S'];
+
+        if (format === 'docx') {
+          await generateWordDocument({ scope, targetCodes, filterType: type });
+        } else {
+          await generatePdfDocument({ scope, targetCodes, filterType: type });
+        }
+        showToast(`Ekspor ${format.toUpperCase()} berhasil diunduh.`, 'success');
+      } catch (err) {
+        console.error('Export error:', err);
+        showToast(`Gagal mengekspor dokumen ${format.toUpperCase()}.`, 'error');
+      }
+    }
+
+    async function generateWordDocument({ scope, targetCodes, filterType }) {
+      if (!window.docx) {
+        throw new Error('Library docx belum termuat.');
+      }
+      const {
+        Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+        WidthType, AlignmentType, HeadingLevel, BorderStyle, ImageRun, PageBreak, Footer, PageNumber
+      } = window.docx;
+
+      const children = [];
+      let photoCounter = 1;
+
+      const makeCell = (text, bold = false, fill = null) => new TableCell({
+        shading: fill ? { fill } : undefined,
+        margins: { top: 100, bottom: 100, left: 130, right: 130 },
+        children: [
+          new Paragraph({
+            children: [new TextRun({ text: String(text ?? ''), bold, size: 20, font: 'Calibri' })]
+          })
+        ]
+      });
+
+      // Cover / Header Section
+      children.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 120 },
+          children: [new TextRun({ text: 'LAPORAN PENGUMPULAN DATA PENELITIAN TESIS', bold: true, size: 28, color: '073B70' })]
+        }),
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 120 },
+          children: [new TextRun({ text: RESEARCH_META.title, bold: true, size: 24, color: '073B70' })]
+        }),
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 300 },
+          children: [new TextRun({
+            text: `Lokasi: ${RESEARCH_META.location} | Peneliti: ${RESEARCH_META.researcher} (NIM ${RESEARCH_META.nim}) — ${RESEARCH_META.program}, ${RESEARCH_META.university}`,
+            size: 20,
+            color: '475569'
+          })]
+        })
+      );
+
+      for (let idx = 0; idx < targetCodes.length; idx++) {
+        const code = targetCodes[idx];
+        const inf = INFORMANTS[code];
+        if (!inf) continue;
+
+        if (idx > 0) {
+          children.push(new Paragraph({ children: [new PageBreak()] }));
+        }
+
+        // HALAMAN IDENTITAS INFORMAN
+        children.push(
+          new Paragraph({
+            heading: HeadingLevel.HEADING_1,
+            spacing: { before: 120, after: 160 },
+            children: [new TextRun({ text: `HALAMAN IDENTITAS INFORMAN — ${inf.shortLabel.toUpperCase()}`, bold: true, size: 24, color: '073B70' })]
+          })
+        );
+
+        const recW = inf.hasInterview ? appState.records[`wawancara_${code}`] : null;
+        const recD = inf.hasDocumentation ? appState.records[`dokumentasi_${code}`] : null;
+        const recO = inf.hasObservation ? appState.records[`observasi_${code}`] : null;
+
+        const idRows = [
+          new TableRow({ children: [makeCell('Kode Subjek / Informan', true, 'F1F5F9'), makeCell(inf.code)] }),
+          new TableRow({ children: [makeCell('Jabatan / Kelompok', true, 'F1F5F9'), makeCell(inf.role)] }),
+          new TableRow({ children: [makeCell('Lokasi Penelitian', true, 'F1F5F9'), makeCell(RESEARCH_META.location)] })
+        ];
+
+        if (recW) {
+          idRows.push(
+            new TableRow({ children: [makeCell('Nama Informan', true, 'F1F5F9'), makeCell(recW.identity.namaInforman || '-')] }),
+            new TableRow({ children: [makeCell('Tempat & Tanggal Wawancara', true, 'F1F5F9'), makeCell(`${recW.identity.tempatWawancara || '-'} / ${recW.identity.tanggalWawancara || '-'}`)] }),
+            new TableRow({ children: [makeCell('Waktu Wawancara', true, 'F1F5F9'), makeCell(`${recW.identity.waktuMulai || '-'} s.d. ${recW.identity.waktuSelesai || '-'}`)] }),
+            new TableRow({ children: [makeCell('Nama Pewawancara', true, 'F1F5F9'), makeCell(recW.identity.namaPewawancara || 'Solehan')] })
+          );
+        }
+        if (recD) {
+          idRows.push(
+            new TableRow({ children: [makeCell('Kode Dokumentasi', true, 'F1F5F9'), makeCell(`${recD.docCode} (${recD.identity.tempatDokumentasi || '-'} / ${recD.identity.hariTanggal || '-'})`)] })
+          );
+        }
+        if (recO) {
+          idRows.push(
+            new TableRow({ children: [makeCell('Kode Observasi & Kelas', true, 'F1F5F9'), makeCell(`${recO.obsCode} — Kelas ${recO.identity.kelas || '-'}`)] }),
+            new TableRow({ children: [makeCell('Mata Pelajaran / Materi', true, 'F1F5F9'), makeCell(recO.identity.mataPelajaranMateri || '-')] }),
+            new TableRow({ children: [makeCell('Tempat, Tanggal & Waktu Observasi', true, 'F1F5F9'), makeCell(`${recO.identity.tempatObservasi || '-'}, ${recO.identity.hariTanggal || '-'} (${recO.identity.waktuMulai || '-'} - ${recO.identity.waktuSelesai || '-'})`)] })
+          );
+        }
+
+        children.push(
+          new Table({
+            width: { size: 100, type: WidthType.PERCENTAGE },
+            rows: idRows
+          })
+        );
+
+        // A. HASIL WAWANCARA
+        if ((!filterType || filterType === 'wawancara') && recW) {
+          children.push(
+            new Paragraph({
+              spacing: { before: 280, after: 140 },
+              children: [new TextRun({ text: 'A. HASIL WAWANCARA', bold: true, size: 24, color: '073B70' })]
+            })
+          );
+
+          const qs = code === 'KS' ? INTERVIEW_KS_QUESTIONS : INTERVIEW_TEACHER_QUESTIONS;
+          const wRows = [
+            new TableRow({
+              tableHeader: true,
+              children: [
+                makeCell('No.', true, 'E2E8F0'),
+                makeCell('Komponen & Indikator', true, 'E2E8F0'),
+                makeCell('Pertanyaan Penelitian', true, 'E2E8F0'),
+                makeCell('Jawaban / Catatan Wawancara', true, 'E2E8F0')
+              ]
+            })
+          ];
+
+          qs.forEach(q => {
+            wRows.push(
+              new TableRow({
+                children: [
+                  makeCell(String(q.no), true),
+                  makeCell(`${q.component}\nIndikator: ${q.indicator}`),
+                  makeCell(q.question),
+                  makeCell((recW.answers[q.no] || '').trim() || '-')
+                ]
+              })
+            );
+          });
+
+          children.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: wRows }));
+
+          if (code !== 'KS' && recW.catatanUmum) {
+            children.push(
+              new Paragraph({
+                spacing: { before: 120, after: 120 },
+                children: [
+                  new TextRun({ text: 'Catatan umum / pertanyaan lanjutan: ', bold: true, size: 20 }),
+                  new TextRun({ text: recW.catatanUmum, size: 20 })
+                ]
+              })
+            );
+          }
+        }
+
+        // B. HASIL DOKUMENTASI
+        if ((!filterType || filterType === 'dokumentasi') && recD) {
+          children.push(
+            new Paragraph({
+              spacing: { before: 280, after: 140 },
+              children: [new TextRun({ text: `B. HASIL DOKUMENTASI (${recD.docCode})`, bold: true, size: 24, color: '073B70' })]
+            })
+          );
+
+          const dRows = [
+            new TableRow({
+              tableHeader: true,
+              children: [
+                makeCell('No.', true, 'E2E8F0'),
+                makeCell('Komponen & Indikator', true, 'E2E8F0'),
+                makeCell('Bukti Dokumentasi', true, 'E2E8F0'),
+                makeCell('Jenis/nama', true, 'E2E8F0'),
+                makeCell('Sumber/periode', true, 'E2E8F0'),
+                makeCell('Isi/keterangan', true, 'E2E8F0')
+              ]
+            })
+          ];
+
+          const docAttachmentsToRender = [];
+
+          DOCUMENTATION_INDICATORS.forEach(ind => {
+            const it = recD.items[ind.no] || {};
+            const isAda = it.status === 'Ada';
+            const statusText = it.status || 'Tidak Ada';
+            const jenisText = isAda ? (it.jenisNama || '-') : 'Tidak Ada';
+            const sumberText = isAda ? (it.sumberPeriode || '-') : 'Tidak Ada';
+            const isiText = isAda ? (it.isiKeterangan || '-') : 'Tidak Ada';
+
+            if (isAda && it.fileIds && it.fileIds.length > 0) {
+              it.fileIds.forEach(fid => {
+                const f = appState.files[fid];
+                if (f) docAttachmentsToRender.push({ indNo: ind.no, indicator: ind.indicator, file: f });
+              });
+            }
+
+            dRows.push(
+              new TableRow({
+                children: [
+                  makeCell(String(ind.no), true),
+                  makeCell(`${ind.component}\n${ind.indicator}`),
+                  makeCell(statusText, true),
+                  makeCell(jenisText),
+                  makeCell(sumberText),
+                  makeCell(isiText)
+                ]
+              })
+            );
+          });
+
+          children.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: dRows }));
+
+          // Render proportional photos & file list for Dokumentasi
+          for (const att of docAttachmentsToRender) {
+            if (att.file.isImage) {
+              const dims = await getImageDimensions(att.file.dataUrl);
+              const maxW = 380;
+              const ratio = dims.width > 0 ? Math.min(1, maxW / dims.width) : 1;
+              const w = Math.round(dims.width * ratio);
+              const h = Math.round(dims.height * ratio);
+              children.push(
+                new Paragraph({
+                  alignment: AlignmentType.CENTER,
+                  spacing: { before: 160, after: 60 },
+                  children: [
+                    new ImageRun({
+                      data: dataUrlToUint8Array(att.file.dataUrl),
+                      transformation: { width: w, height: h }
+                    })
+                  ]
+                }),
+                new Paragraph({
+                  alignment: AlignmentType.CENTER,
+                  spacing: { after: 140 },
+                  children: [new TextRun({
+                    text: `Foto ${photoCounter++}. Bukti Dokumentasi ${recD.docCode} Indikator ${att.indNo} (${att.file.name})`,
+                    italics: true,
+                    size: 18
+                  })]
+                })
+              );
+            } else {
+              children.push(
+                new Paragraph({
+                  spacing: { before: 80, after: 80 },
+                  children: [new TextRun({
+                    text: `Lampiran Dokumen (${recD.docCode} Indikator ${att.indNo}): ${att.file.name} [${att.file.ext}]`,
+                    size: 19
+                  })]
+                })
+              );
+            }
+          }
+        }
+
+        // C. HASIL OBSERVASI (KHUSUS GURU G4, G5, G6 — TIDAK UNTUK KS)
+        if ((!filterType || filterType === 'observasi') && inf.hasObservation && recO) {
+          children.push(
+            new Paragraph({
+              spacing: { before: 280, after: 140 },
+              children: [new TextRun({ text: `C. HASIL OBSERVASI (${recO.obsCode})`, bold: true, size: 24, color: '073B70' })]
+            })
+          );
+
+          const oRows = [
+            new TableRow({
+              tableHeader: true,
+              children: [
+                makeCell('No.', true, 'E2E8F0'),
+                makeCell('Komponen & Indikator Observasi', true, 'E2E8F0'),
+                makeCell('Bukti Dokumentasi', true, 'E2E8F0'),
+                makeCell('Rincian Bukti (Jenis/Sumber/Isi)', true, 'E2E8F0'),
+                makeCell('Hasil Pengamatan (Diisi Peneliti)', true, 'E2E8F0')
+              ]
+            })
+          ];
+
+          const obsAttachmentsToRender = [];
+
+          OBSERVATION_INDICATORS.forEach(ind => {
+            const it = recO.items[ind.no] || {};
+            const isAda = it.status === 'Ada';
+            const statusText = it.status || 'Tidak Ada';
+            const detailText = isAda
+              ? `Jenis/nama: ${it.jenisNama || '-'}\nSumber/periode: ${it.sumberPeriode || '-'}\nIsi/keterangan: ${it.isiKeterangan || '-'}`
+              : 'Jenis/nama: Tidak Ada\nSumber/periode: Tidak Ada\nIsi/keterangan: Tidak Ada';
+
+            if (isAda && it.fileIds && it.fileIds.length > 0) {
+              it.fileIds.forEach(fid => {
+                const f = appState.files[fid];
+                if (f) obsAttachmentsToRender.push({ indNo: ind.no, file: f });
+              });
+            }
+
+            // Empty Hasil Pengamatan cell for manual filling by researcher
+            oRows.push(
+              new TableRow({
+                children: [
+                  makeCell(String(ind.no), true),
+                  makeCell(`${ind.component}\n${ind.indicator}`),
+                  makeCell(statusText, true),
+                  makeCell(detailText),
+                  makeCell('Hasil Pengamatan:\n\n\n\n')
+                ]
+              })
+            );
+          });
+
+          children.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: oRows }));
+
+          for (const att of obsAttachmentsToRender) {
+            if (att.file.isImage) {
+              const dims = await getImageDimensions(att.file.dataUrl);
+              const maxW = 380;
+              const ratio = dims.width > 0 ? Math.min(1, maxW / dims.width) : 1;
+              const w = Math.round(dims.width * ratio);
+              const h = Math.round(dims.height * ratio);
+              children.push(
+                new Paragraph({
+                  alignment: AlignmentType.CENTER,
+                  spacing: { before: 160, after: 60 },
+                  children: [
+                    new ImageRun({
+                      data: dataUrlToUint8Array(att.file.dataUrl),
+                      transformation: { width: w, height: h }
+                    })
+                  ]
+                }),
+                new Paragraph({
+                  alignment: AlignmentType.CENTER,
+                  spacing: { after: 140 },
+                  children: [new TextRun({
+                    text: `Foto ${photoCounter++}. Bukti Observasi ${recO.obsCode} Indikator ${att.indNo} (${att.file.name})`,
+                    italics: true,
+                    size: 18
+                  })]
+                })
+              );
+            } else {
+              children.push(
+                new Paragraph({
+                  spacing: { before: 80, after: 80 },
+                  children: [new TextRun({
+                    text: `Lampiran File Observasi (${recO.obsCode} Indikator ${att.indNo}): ${att.file.name} [${att.file.ext}]`,
+                    size: 19
+                  })]
+                })
+              );
+            }
+          }
+        }
+      }
+
+      const doc = new Document({
+        sections: [{
+          properties: {
+            page: {
+              margin: { top: 1134, right: 1134, bottom: 1134, left: 1134 }
+            }
+          },
+          footers: {
+            default: new Footer({
+              children: [
+                new Paragraph({
+                  alignment: AlignmentType.RIGHT,
+                  children: [
+                    new TextRun({ text: 'Halaman ', size: 18, color: '64748B' }),
+                    new TextRun({ children: [PageNumber.CURRENT], size: 18, color: '64748B' }),
+                    new TextRun({ text: ' dari ', size: 18, color: '64748B' }),
+                    new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 18, color: '64748B' })
+                  ]
+                })
+              ]
+            })
+          },
+          children
+        }]
+      });
+
+      const blob = await Packer.toBlob(doc);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const suffix = scope === 'informant' ? targetCodes[0] : (filterType || 'Lengkap');
+      a.href = url;
+      a.download = `Hasil_Penelitian_Tesis_${suffix}_Solehan.docx`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function generatePdfDocument({ scope, targetCodes, filterType }) {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        throw new Error('Library jsPDF belum termuat.');
+      }
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const margin = 15;
+      let photoCounter = 1;
+
+      const addHeaderBanner = () => {
+        pdf.setFillColor(7, 59, 112);
+        pdf.rect(margin, 12, pageWidth - margin * 2, 22, 'F');
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(11);
+        pdf.text('LAPORAN PENGUMPULAN DATA PENELITIAN TESIS', pageWidth / 2, 20, { align: 'center' });
+        pdf.setFontSize(8.5);
+        pdf.setFont('helvetica', 'normal');
+        pdf.text(`${RESEARCH_META.title} — ${RESEARCH_META.location}`, pageWidth / 2, 27, { align: 'center' });
+        pdf.setTextColor(30, 41, 59);
+      };
+
+      for (let idx = 0; idx < targetCodes.length; idx++) {
+        const code = targetCodes[idx];
+        const inf = INFORMANTS[code];
+        if (!inf) continue;
+
+        if (idx > 0) pdf.addPage();
+        addHeaderBanner();
+        let cursorY = 42;
+
+        // HALAMAN IDENTITAS INFORMAN
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(11);
+        pdf.setTextColor(7, 59, 112);
+        pdf.text(`HALAMAN IDENTITAS INFORMAN — ${inf.shortLabel.toUpperCase()}`, margin, cursorY);
+        cursorY += 4;
+
+        const recW = inf.hasInterview ? appState.records[`wawancara_${code}`] : null;
+        const recD = inf.hasDocumentation ? appState.records[`dokumentasi_${code}`] : null;
+        const recO = inf.hasObservation ? appState.records[`observasi_${code}`] : null;
+
+        const idBody = [
+          ['Kode Subjek / Informan', inf.code],
+          ['Jabatan / Kelompok', inf.role],
+          ['Lokasi Penelitian', RESEARCH_META.location],
+          ['Peneliti / NIM', `${RESEARCH_META.researcher} (${RESEARCH_META.nim})`]
+        ];
+        if (recW) {
+          idBody.push(
+            ['Nama Informan', recW.identity.namaInforman || '-'],
+            ['Tempat & Tanggal Wawancara', `${recW.identity.tempatWawancara || '-'} / ${recW.identity.tanggalWawancara || '-'}`],
+            ['Waktu Wawancara', `${recW.identity.waktuMulai || '-'} s.d. ${recW.identity.waktuSelesai || '-'}`],
+            ['Nama Pewawancara', recW.identity.namaPewawancara || 'Solehan']
+          );
+        }
+        if (recD) {
+          idBody.push(['Kode Dokumentasi', `${recD.docCode} (${recD.identity.tempatDokumentasi || '-'} / ${recD.identity.hariTanggal || '-'})`]);
+        }
+        if (recO) {
+          idBody.push(
+            ['Kode Observasi & Kelas', `${recO.obsCode} — Kelas ${recO.identity.kelas || '-'}`],
+            ['Mata Pelajaran / Materi', recO.identity.mataPelajaranMateri || '-'],
+            ['Tempat, Tanggal & Waktu Observasi', `${recO.identity.tempatObservasi || '-'}, ${recO.identity.hariTanggal || '-'} (${recO.identity.waktuMulai || '-'} - ${recO.identity.waktuSelesai || '-'})`]
+          );
+        }
+
+        pdf.autoTable({
+          startY: cursorY,
+          margin: { left: margin, right: margin },
+          theme: 'grid',
+          styles: { fontSize: 8.5, cellPadding: 2.5, textColor: [30, 41, 59] },
+          columnStyles: { 0: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 58 } },
+          body: idBody
+        });
+        cursorY = pdf.lastAutoTable.finalY + 8;
+
+        // A. HASIL WAWANCARA
+        if ((!filterType || filterType === 'wawancara') && recW) {
+          if (cursorY > pageHeight - 35) { pdf.addPage(); cursorY = 18; }
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(10.5);
+          pdf.setTextColor(7, 59, 112);
+          pdf.text('A. HASIL WAWANCARA', margin, cursorY);
+          cursorY += 3;
+
+          const qs = code === 'KS' ? INTERVIEW_KS_QUESTIONS : INTERVIEW_TEACHER_QUESTIONS;
+          pdf.autoTable({
+            startY: cursorY,
+            margin: { left: margin, right: margin },
+            theme: 'grid',
+            headStyles: { fillColor: [7, 59, 112], textColor: 255, fontSize: 8 },
+            styles: { fontSize: 8, cellPadding: 2.3, overflow: 'linebreak' },
+            columnStyles: {
+              0: { cellWidth: 10, halign: 'center' },
+              1: { cellWidth: 42 },
+              2: { cellWidth: 58 },
+              3: { cellWidth: 'auto' }
+            },
+            head: [['No', 'Komponen & Indikator', 'Pertanyaan Asli', 'Jawaban / Catatan']],
+            body: qs.map(q => [
+              q.no,
+              `${q.component}\nIndikator: ${q.indicator}`,
+              q.question,
+              (recW.answers[q.no] || '').trim() || '-'
+            ])
+          });
+          cursorY = pdf.lastAutoTable.finalY + 8;
+        }
+
+        // B. HASIL DOKUMENTASI
+        if ((!filterType || filterType === 'dokumentasi') && recD) {
+          if (cursorY > pageHeight - 35) { pdf.addPage(); cursorY = 18; }
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(10.5);
+          pdf.setTextColor(7, 59, 112);
+          pdf.text(`B. HASIL DOKUMENTASI (${recD.docCode})`, margin, cursorY);
+          cursorY += 3;
+
+          const docPhotos = [];
+          pdf.autoTable({
+            startY: cursorY,
+            margin: { left: margin, right: margin },
+            theme: 'grid',
+            headStyles: { fillColor: [245, 130, 32], textColor: 255, fontSize: 8 },
+            styles: { fontSize: 7.8, cellPadding: 2.2, overflow: 'linebreak' },
+            columnStyles: {
+              0: { cellWidth: 9, halign: 'center' },
+              1: { cellWidth: 52 },
+              2: { cellWidth: 22, fontStyle: 'bold' },
+              3: { cellWidth: 32 },
+              4: { cellWidth: 32 },
+              5: { cellWidth: 'auto' }
+            },
+            head: [['No', 'Komponen & Indikator', 'Status', 'Jenis/nama', 'Sumber/periode', 'Isi/keterangan']],
+            body: DOCUMENTATION_INDICATORS.map(ind => {
+              const it = recD.items[ind.no] || {};
+              const isAda = it.status === 'Ada';
+              if (isAda && it.fileIds) {
+                it.fileIds.forEach(fid => {
+                  const f = appState.files[fid];
+                  if (f && f.isImage) docPhotos.push({ indNo: ind.no, file: f });
+                });
+              }
+              return [
+                ind.no,
+                `${ind.component}\n${ind.indicator}`,
+                it.status || 'Tidak Ada',
+                isAda ? (it.jenisNama || '-') : 'Tidak Ada',
+                isAda ? (it.sumberPeriode || '-') : 'Tidak Ada',
+                isAda ? (it.isiKeterangan || '-') : 'Tidak Ada'
+              ];
+            })
+          });
+          cursorY = pdf.lastAutoTable.finalY + 6;
+
+          for (const pItem of docPhotos) {
+            const dims = await getImageDimensions(pItem.file.dataUrl);
+            const maxW = 95;
+            const ratio = dims.width > 0 ? Math.min(1, maxW / dims.width) : 1;
+            const w = dims.width * ratio;
+            const h = dims.height * ratio;
+            if (cursorY + h + 14 > pageHeight - 15) {
+              pdf.addPage();
+              cursorY = 18;
+            }
+            const imgFormat = pItem.file.ext === 'PNG' ? 'PNG' : 'JPEG';
+            pdf.addImage(pItem.file.dataUrl, imgFormat, (pageWidth - w) / 2, cursorY, w, h);
+            cursorY += h + 4;
+            pdf.setFont('helvetica', 'italic');
+            pdf.setFontSize(8);
+            pdf.setTextColor(71, 85, 105);
+            pdf.text(`Foto ${photoCounter++}. Bukti Dokumentasi ${recD.docCode} Indikator ${pItem.indNo} (${pItem.file.name})`, pageWidth / 2, cursorY, { align: 'center' });
+            cursorY += 7;
+          }
+        }
+
+        // C. HASIL OBSERVASI (KHUSUS GURU G4, G5, G6 — TIDAK UNTUK KS)
+        if ((!filterType || filterType === 'observasi') && inf.hasObservation && recO) {
+          if (cursorY > pageHeight - 35) { pdf.addPage(); cursorY = 18; }
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(10.5);
+          pdf.setTextColor(7, 59, 112);
+          pdf.text(`C. HASIL OBSERVASI (${recO.obsCode})`, margin, cursorY);
+          cursorY += 3;
+
+          const obsPhotos = [];
+          pdf.autoTable({
+            startY: cursorY,
+            margin: { left: margin, right: margin },
+            theme: 'grid',
+            headStyles: { fillColor: [4, 120, 87], textColor: 255, fontSize: 8 },
+            styles: { fontSize: 7.8, cellPadding: 2.3, overflow: 'linebreak' },
+            columnStyles: {
+              0: { cellWidth: 9, halign: 'center' },
+              1: { cellWidth: 48 },
+              2: { cellWidth: 22, fontStyle: 'bold' },
+              3: { cellWidth: 46 },
+              4: { cellWidth: 'auto', minCellHeight: 22 }
+            },
+            head: [['No', 'Komponen & Indikator', 'Bukti', 'Rincian Bukti', 'Hasil Pengamatan (Diisi Manual)']],
+            body: OBSERVATION_INDICATORS.map(ind => {
+              const it = recO.items[ind.no] || {};
+              const isAda = it.status === 'Ada';
+              if (isAda && it.fileIds) {
+                it.fileIds.forEach(fid => {
+                  const f = appState.files[fid];
+                  if (f && f.isImage) obsPhotos.push({ indNo: ind.no, file: f });
+                });
+              }
+              const detailText = isAda
+                ? `Jenis/nama: ${it.jenisNama || '-'}\nSumber/periode: ${it.sumberPeriode || '-'}\nIsi/keterangan: ${it.isiKeterangan || '-'}`
+                : 'Jenis/nama: Tidak Ada\nSumber/periode: Tidak Ada\nIsi/keterangan: Tidak Ada';
+
+              return [
+                ind.no,
+                `${ind.component}\n${ind.indicator}`,
+                it.status || 'Tidak Ada',
+                detailText,
+                'Hasil Pengamatan:\n\n\n'
+              ];
+            })
+          });
+          cursorY = pdf.lastAutoTable.finalY + 6;
+
+          for (const pItem of obsPhotos) {
+            const dims = await getImageDimensions(pItem.file.dataUrl);
+            const maxW = 95;
+            const ratio = dims.width > 0 ? Math.min(1, maxW / dims.width) : 1;
+            const w = dims.width * ratio;
+            const h = dims.height * ratio;
+            if (cursorY + h + 14 > pageHeight - 15) {
+              pdf.addPage();
+              cursorY = 18;
+            }
+            const imgFormat = pItem.file.ext === 'PNG' ? 'PNG' : 'JPEG';
+            pdf.addImage(pItem.file.dataUrl, imgFormat, (pageWidth - w) / 2, cursorY, w, h);
+            cursorY += h + 4;
+            pdf.setFont('helvetica', 'italic');
+            pdf.setFontSize(8);
+            pdf.setTextColor(71, 85, 105);
+            pdf.text(`Foto ${photoCounter++}. Bukti Observasi ${recO.obsCode} Indikator ${pItem.indNo} (${pItem.file.name})`, pageWidth / 2, cursorY, { align: 'center' });
+            cursorY += 7;
+          }
+        }
+      }
+
+      // Add formal page numbering on all PDF pages
+      const totalPages = pdf.internal.getNumberOfPages();
+      for (let i = 1; i <= totalPages; i++) {
+        pdf.setPage(i);
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(8);
+        pdf.setTextColor(100, 116, 139);
+        pdf.text(`Halaman ${i} dari ${totalPages}`, pageWidth - margin, pageHeight - 8, { align: 'right' });
+      }
+
+      const suffix = scope === 'informant' ? targetCodes[0] : (filterType || 'Lengkap');
+      pdf.save(`Hasil_Penelitian_Tesis_${suffix}_Solehan.pdf`);
+    }
+
+    /*************************************************************************
+     * 11. BOOTSTRAP APPLICATION ON WINDOW LOAD
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', async () => {
+      updateBrowserFavicon();
+      await loadPersistedState();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
