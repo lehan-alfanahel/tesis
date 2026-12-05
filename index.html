@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Aplikasi Pengumpulan Data Penelitian Tesis: Ekosistem Digital Pembelajaran Guru di Sekolah Dasar — SD Muhammadiyah Pringsewu oleh Solehan (UMPRI)" />
+  <meta name="description" content="Aplikasi Pengumpulan Data Penelitian Tesis: Ekosistem Digital Pembelajaran Guru di Sekolah Dasar — SD Muhammadiyah Pringsewu | Solehan (UMPRI)" />
   <meta name="theme-color" content="#073B70" />
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23073B70'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23F58220'/%3E%3C/svg%3E" />
-  <title>Instrumen Penelitian Tesis — Solehan UMPRI</title>
+  <title>Instrumen Penelitian Tesis — Solehan | UMPRI</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -110,11 +110,11 @@
     <div id="app-content" class="w-full"></div>
 
     <!-- Integrated Footer (Part of page flow, never covers content/nav) -->
-   <!-- <footer class="mt-12 pt-6 pb-4 border-t border-slate-200/80 text-center">
+    <footer class="mt-12 pt-6 pb-4 border-t border-slate-200/80 text-center">
       <p class="text-xs sm:text-sm font-medium text-slate-500">
         Copyright 2026 - Solehan 2025408408085.
       </p>
-    </footer>  -->
+    </footer>
   </main>
 
   <!-- ===================================================================== -->
@@ -968,7 +968,7 @@
       };
     }
 
-    function createEmptyDocumentationRecord(code) {
+    function cr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(code) {
       const docCode = code === 'D-S' ? 'D-S' : (INFORMANTS[code]?.docCode || `D-${code}`);
       const kodeTerkaitLabel = code === 'D-S' ? 'Sekolah (D-S)' : code;
       const items = {};
@@ -1039,7 +1039,7 @@
       });
       ['KS', 'G4', 'G5', 'G6', 'D-S'].forEach(code => {
         if (!appState.records[`dokumentasi_${code}`]) {
-          appState.records[`dokumentasi_${code}`] = createEmptyDocumentationRecord(code);
+          appState.records[`dokumentasi_${code}`] = cr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(code);
         }
       });
       ['G4', 'G5', 'G6'].forEach(code => {
@@ -1402,10 +1402,10 @@
           <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
             <!-- Top Deep Blue Banner -->
             <div class="bg-[#073B70] px-6 py-5 text-center border-b-4 border-[#F58220]">
-              <p class="text-[14px] sm:text-sm font-bold uppercase tracking-[0.16em] text-sky-200">
+              <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-sky-200">
                 Instrumen Pengumpulan Data Penelitian Tesis
               </p>
-              <p class="text-xs sm:text-sm font-semibold uppercase text-white mt-1">
+              <p class="text-xs sm:text-sm font-semibold text-white mt-1">
                 ${escapeHtml(RESEARCH_META.location)}
               </p>
             </div>
@@ -2773,84 +2773,106 @@
               </label>
             </div>
           </div>
+
+          <!-- Reset Seluruh Data Penelitian -->
+          <div class="bg-rose-50/70 rounded-2xl p-5 sm:p-6 border border-rose-200 shadow-2xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-rose-800">Reset Seluruh Data Penelitian</h3>
+                <p class="text-xs text-rose-700/90 mt-1 leading-relaxed">
+                  Menghapus seluruh jawaban wawancara, indikator dokumentasi, indikator observasi, serta semua foto dan dokumen lampiran secara permanen.
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="resetAllResearchData()"
+                class="cursor-pointer shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white text-xs font-bold shadow-2xs transition"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span>Reset Seluruh Data</span>
+              </button>
+            </div>
+          </div>
         </div>
       `;
     }
 
     async function handleAdminLogoUpload(event) {
-      const file = (event.target.files || [])[0];
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
       try {
         const dataUrl = await readFileAsDataUrl(file);
         localStorage.setItem('umpri_custom_logo', dataUrl);
         appState.customLogo = dataUrl;
         updateBrowserFavicon();
-        showToast('Logo aplikasi berhasil diperbarui.', 'success');
+        showToast('Logo aplikasi dan cover tesis berhasil diperbarui.', 'success');
         renderApp();
       } catch (e) {
-        showToast('Gagal memuat file logo.', 'error');
+        showToast('Gagal mengunggah file logo.', 'error');
       }
     }
 
     function resetAdminLogo() {
       showConfirmDialog({
-        title: 'Kembalikan Logo Default?',
-        message: 'Logo kustom akan dihapus dan dikembalikan ke lambang vektor UMPRI bawaan.',
+        title: 'Kembalikan Logo Default UMPRI?',
+        message: 'Logo kustom yang diunggah akan dihapus dan tampilan akan kembali menggunakan lambang resmi UMPRI bawaan.',
         confirmText: 'Ya, Kembalikan',
+        cancelText: 'Batal',
         onConfirm: () => {
           localStorage.removeItem('umpri_custom_logo');
           appState.customLogo = null;
           updateBrowserFavicon();
-          showToast('Logo dikembalikan ke default.', 'info');
+          showToast('Logo berhasil dikembalikan ke bawaan UMPRI.', 'info');
           renderApp();
         }
       });
     }
 
     function exportBackupJson() {
-      const payload = {
-        app: 'Instrumen Penelitian Tesis Solehan UMPRI',
-        exportedAt: new Date().toISOString(),
-        customLogo: appState.customLogo,
-        records: appState.records,
-        files: appState.files
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Backup_Penelitian_Solehan_${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('File cadangan JSON berhasil diunduh.', 'success');
+      try {
+        const payload = {
+          app: 'Instrumen Penelitian Tesis UMPRI - Solehan',
+          exportedAt: new Date().toISOString(),
+          meta: RESEARCH_META,
+          records: appState.records,
+          files: appState.files
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Cadangan_Data_Tesis_Solehan_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('File cadangan JSON berhasil diunduh.', 'success');
+      } catch (e) {
+        showToast('Gagal membuat file cadangan JSON.', 'error');
+      }
     }
 
     async function importBackupJson(event) {
-      const file = (event.target.files || [])[0];
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
       try {
         const text = await file.text();
         const parsed = JSON.parse(text);
-        if (!parsed || !parsed.records) {
+        if (!parsed || typeof parsed.records !== 'object') {
           showToast('Format file cadangan JSON tidak valid.', 'error');
           return;
         }
-        for (const rec of Object.values(parsed.records)) {
-          appState.records[rec.id] = rec;
+        appState.records = parsed.records || {};
+        appState.files = parsed.files || {};
+        ensureAllDefaultRecords();
+
+        for (const rec of Object.values(appState.records)) {
           await dbPut(STORE_RECORDS, rec);
         }
-        if (parsed.files) {
-          for (const f of Object.values(parsed.files)) {
-            appState.files[f.id] = f;
-            await dbPut(STORE_FILES, f);
-          }
-        }
-        if (parsed.customLogo) {
-          appState.customLogo = parsed.customLogo;
-          localStorage.setItem('umpri_custom_logo', parsed.customLogo);
-          updateBrowserFavicon();
+        for (const f of Object.values(appState.files)) {
+          await dbPut(STORE_FILES, f);
         }
         showToast('Data penelitian berhasil dipulihkan dari cadangan.', 'success');
         renderApp();
@@ -2859,11 +2881,68 @@
       }
     }
 
+    function resetAllResearchData() {
+      showConfirmDialog({
+        title: 'Reset Seluruh Data Penelitian?',
+        message: 'Semua data wawancara (KS, G4, G5, G6), dokumentasi (D-KS, D-G4, D-G5, D-G6, D-S), observasi (O-G4, O-G5, O-G6), serta seluruh foto dan dokumen lampiran akan dihapus permanen dan tidak dapat dikembalikan. Lanjutkan?',
+        confirmText: 'Ya, Hapus Semua Data',
+        cancelText: 'Batal',
+        onConfirm: async () => {
+          try {
+            const recordIds = Object.keys(appState.records);
+            for (const id of recordIds) {
+              await dbDelete(STORE_RECORDS, id);
+            }
+
+            const fileIds = Object.keys(appState.files);
+            for (const fid of fileIds) {
+              await dbDelete(STORE_FILES, fid);
+            }
+
+            const keysToRemove = [];
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (k && k.startsWith(`${DB_NAME}_`)) {
+                keysToRemove.push(k);
+              }
+            }
+            keysToRemove.forEach(k => localStorage.removeItem(k));
+
+            appState.records = {};
+            appState.files = {};
+            appState.selectedInformant = null;
+            appState.selectedType = null;
+            appState.formStep = 0;
+
+            ensureAllDefaultRecords();
+            for (const rec of Object.values(appState.records)) {
+              await dbPut(STORE_RECORDS, rec);
+              if (window.__cloudSync && window.__cloudSync.enabled) {
+                window.__cloudSync.saveRecord(rec.id, rec);
+              }
+            }
+
+            setSyncStatus('Tersimpan otomatis');
+            showToast('Seluruh data penelitian berhasil direset ke kondisi awal.', 'success');
+            renderApp();
+          } catch (err) {
+            console.error('Reset error:', err);
+            showToast('Terjadi kesalahan saat mereset data penelitian.', 'error');
+          }
+        }
+      });
+    }
+
     // -----------------------------------------------------------------------
     // 9B. ADMIN DATA INFORMAN (PERIKSA & EDIT DATA)
     // -----------------------------------------------------------------------
+    function selectAdminInformant(code) {
+      appState.adminSelectedInformant = code;
+      renderApp();
+    }
+
     function renderAdminDataInforman() {
-      const keys = ['KS', 'G4', 'G5', 'G6', 'D-S'];
+      const codes = ['KS', 'G4', 'G5', 'G6', 'D-S'];
       const activeCode = appState.adminSelectedInformant || 'KS';
       const inf = INFORMANTS[activeCode];
 
@@ -2872,88 +2951,167 @@
       const recO = inf.hasObservation ? appState.records[`observasi_${activeCode}`] : null;
 
       return `
-        <div class="space-y-4">
-          <!-- Informant Selector Tabs -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-2xs">
-            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">Pilih Informan untuk Diperiksa / Diedit</p>
+        <div class="space-y-5">
+          <!-- Informant Selector Pills -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs">
+            <h3 class="text-sm font-bold text-[#073B70] mb-3">Pilih Subjek / Informan untuk Diperiksa</h3>
             <div class="flex flex-wrap gap-2">
-              ${keys.map(code => `
+              ${codes.map(c => `
                 <button
-                  onclick="appState.adminSelectedInformant='${code}'; renderApp();"
+                  onclick="selectAdminInformant('${c}')"
                   class="cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
-                    activeCode === code
+                    activeCode === c
                       ? 'bg-[#F58220] text-white shadow-2xs'
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                   }"
                 >
-                  ${escapeHtml(INFORMANTS[code].shortLabel)}
+                  ${escapeHtml(INFORMANTS[c].shortLabel)}
                 </button>
               `).join('')}
             </div>
           </div>
 
-          <!-- Relevant Data Cards -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            ${recW ? (() => {
-              const prog = getRecordProgress(recW);
-              return `
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex flex-col justify-between gap-4">
+          <!-- Wawancara Card -->
+          ${recW ? (() => {
+            const prog = getRecordProgress(recW);
+            const qs = activeCode === 'KS' ? INTERVIEW_KS_QUESTIONS : INTERVIEW_TEACHER_QUESTIONS;
+            return `
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
                   <div>
-                    <span class="px-2.5 py-1 rounded-lg bg-[#073B70] text-white text-[11px] font-bold">Wawancara (${escapeHtml(activeCode)})</span>
-                    <h4 class="text-base font-extrabold text-slate-900 mt-2.5">${escapeHtml(recW.identity.namaInforman || 'Nama belum diisi')}</h4>
-                    <p class="text-xs text-slate-500 mt-1">Tanggal: ${escapeHtml(recW.identity.tanggalWawancara || '-')}</p>
-                    <p class="text-xs font-bold text-[#073B70] mt-2">Terisi: ${prog.filled}/${prog.total} Pertanyaan (${prog.pct}%)</p>
+                    <span class="px-2.5 py-0.5 rounded bg-[#073B70] text-white text-[11px] font-bold">Wawancara (${escapeHtml(activeCode)})</span>
+                    <h4 class="text-base font-extrabold text-slate-900 mt-1">
+                      ${escapeHtml(recW.identity.namaInforman || '(Nama informan belum diisi)')} — ${escapeHtml(inf.role)}
+                    </h4>
+                    <p class="text-xs text-slate-500">
+                      Tempat: ${escapeHtml(recW.identity.tempatWawancara || '-')} • Tanggal: ${escapeHtml(recW.identity.tanggalWawancara || '-')} • Terisi ${prog.filled}/${prog.total} (${prog.pct}%)
+                    </p>
                   </div>
                   <button
                     onclick="startInstrumentForm('${activeCode}', 'wawancara')"
-                    class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition"
+                    class="cursor-pointer px-4 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition"
                   >
-                    Periksa &amp; Edit Wawancara
+                    Buka &amp; Edit Formulir
                   </button>
                 </div>
-              `;
-            })() : ''}
 
-            ${recD ? (() => {
-              const prog = getRecordProgress(recD);
-              return `
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex flex-col justify-between gap-4">
+                <div class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                  ${qs.map(q => `
+                    <div class="p-3.5 rounded-xl bg-[#F4F6F9] border border-slate-200/70 space-y-1.5">
+                      <p class="text-xs font-bold text-[#073B70]">${q.no}. ${escapeHtml(q.question)}</p>
+                      <textarea
+                        rows="2"
+                        oninput="updateInterviewAnswer('${recW.id}', ${q.no}, this.value)"
+                        placeholder="Tuliskan jawaban atau catatan hasil wawancara di sini..."
+                        class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-800 focus:border-[#073B70] outline-none"
+                      >${escapeHtml(recW.answers[q.no] || '')}</textarea>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          })() : ''}
+
+          <!-- Dokumentasi Card -->
+          ${recD ? (() => {
+            const prog = getRecordProgress(recD);
+            return `
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
                   <div>
-                    <span class="px-2.5 py-1 rounded-lg bg-[#F58220] text-white text-[11px] font-bold">Dokumentasi (${escapeHtml(recD.docCode)})</span>
-                    <h4 class="text-base font-extrabold text-slate-900 mt-2.5">${escapeHtml(recD.identity.kodeTerkait)}</h4>
-                    <p class="text-xs text-slate-500 mt-1">Tanggal: ${escapeHtml(recD.identity.hariTanggal || '-')}</p>
-                    <p class="text-xs font-bold text-[#F58220] mt-2">Terisi: ${prog.filled}/${prog.total} Indikator (${prog.pct}%)</p>
+                    <span class="px-2.5 py-0.5 rounded bg-[#F58220] text-white text-[11px] font-bold">Dokumentasi (${escapeHtml(recD.docCode)})</span>
+                    <h4 class="text-base font-extrabold text-slate-900 mt-1">
+                      Instrumen Dokumentasi — ${escapeHtml(inf.shortLabel)}
+                    </h4>
+                    <p class="text-xs text-slate-500">
+                      Tempat: ${escapeHtml(recD.identity.tempatDokumentasi || '-')} • Tanggal: ${escapeHtml(recD.identity.hariTanggal || '-')} • Terisi ${prog.filled}/${prog.total} (${prog.pct}%)
+                    </p>
                   </div>
                   <button
                     onclick="startInstrumentForm('${activeCode}', 'dokumentasi')"
-                    class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition"
+                    class="cursor-pointer px-4 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition"
                   >
-                    Periksa &amp; Edit Dokumentasi
+                    Buka &amp; Edit Formulir
                   </button>
                 </div>
-              `;
-            })() : ''}
 
-            ${recO ? (() => {
-              const prog = getRecordProgress(recO);
-              return `
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs flex flex-col justify-between gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto pr-1">
+                  ${DOCUMENTATION_INDICATORS.map(ind => {
+                    const it = recD.items[ind.no] || {};
+                    const countFiles = (it.fileIds || []).length;
+                    return `
+                      <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 text-xs flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <span class="font-bold text-[#073B70]">#${ind.no}</span>
+                          <span class="text-slate-700">${escapeHtml(ind.indicator)}</span>
+                          ${it.status === 'Ada' && it.jenisNama ? `<p class="text-[11px] text-slate-500 mt-1">Jenis: ${escapeHtml(it.jenisNama)}</p>` : ''}
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                          it.status === 'Ada'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : it.status === 'Tidak Ada'
+                            ? 'bg-rose-100 text-rose-800'
+                            : 'bg-slate-200 text-slate-600'
+                        }">
+                          ${escapeHtml(it.status || 'Kosong')} ${it.status === 'Ada' ? `(${countFiles})` : ''}
+                        </span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          })() : ''}
+
+          <!-- Observasi Card (Khusus Guru G4, G5, G6 — Tidak untuk KS) -->
+          ${recO ? (() => {
+            const prog = getRecordProgress(recO);
+            return `
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
                   <div>
-                    <span class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">Observasi (${escapeHtml(recO.obsCode)})</span>
-                    <h4 class="text-base font-extrabold text-slate-900 mt-2.5">${escapeHtml(recO.identity.namaGuru || 'Nama guru belum diisi')}</h4>
-                    <p class="text-xs text-slate-500 mt-1">Mapel: ${escapeHtml(recO.identity.mataPelajaranMateri || '-')}</p>
-                    <p class="text-xs font-bold text-emerald-700 mt-2">Terisi: ${prog.filled}/${prog.total} Indikator (${prog.pct}%)</p>
+                    <span class="px-2.5 py-0.5 rounded bg-emerald-700 text-white text-[11px] font-bold">Observasi (${escapeHtml(recO.obsCode)})</span>
+                    <h4 class="text-base font-extrabold text-slate-900 mt-1">
+                      Observasi Praktik Pembelajaran — ${escapeHtml(recO.identity.namaGuru || inf.shortLabel)}
+                    </h4>
+                    <p class="text-xs text-slate-500">
+                      Mapel: ${escapeHtml(recO.identity.mataPelajaranMateri || '-')} • Terisi ${prog.filled}/${prog.total} (${prog.pct}%)
+                    </p>
                   </div>
                   <button
                     onclick="startInstrumentForm('${activeCode}', 'observasi')"
-                    class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition"
+                    class="cursor-pointer px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition"
                   >
-                    Periksa &amp; Edit Observasi
+                    Buka &amp; Edit Formulir
                   </button>
                 </div>
-              `;
-            })() : ''}
-          </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto pr-1">
+                  ${OBSERVATION_INDICATORS.map(ind => {
+                    const it = recO.items[ind.no] || {};
+                    const countFiles = (it.fileIds || []).length;
+                    return `
+                      <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 text-xs flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <span class="font-bold text-emerald-700">#${ind.no}</span>
+                          <span class="text-slate-700">${escapeHtml(ind.indicator)}</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                          it.status === 'Ada'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : it.status === 'Tidak Ada'
+                            ? 'bg-rose-100 text-rose-800'
+                            : 'bg-slate-200 text-slate-600'
+                        }">
+                          ${escapeHtml(it.status || 'Kosong')} ${it.status === 'Ada' ? `(${countFiles})` : ''}
+                        </span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          })() : ''}
         </div>
       `;
     }
@@ -2970,26 +3128,27 @@
       });
 
       return `
-        <div class="space-y-4">
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-base font-extrabold text-[#073B70]">Galeri Foto Bukti Penelitian</h3>
-              <p class="text-xs text-slate-500">Total ditampilkan: ${photos.length} foto</p>
+              <p class="text-xs text-slate-500">Pratinjau, unduh, atau kelola foto dokumentasi dan observasi (${photos.length} foto ditampilkan).</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap gap-2">
               <select
-                onchange="appState.galleryFilterInformant=this.value; renderApp();"
+                onchange="appState.galleryFilterInformant = this.value; renderApp();"
                 class="cursor-pointer px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white"
               >
                 <option value="ALL" ${appState.galleryFilterInformant === 'ALL' ? 'selected' : ''}>Semua Informan</option>
-                <option value="KS" ${appState.galleryFilterInformant === 'KS' ? 'selected' : ''}>KS</option>
-                <option value="G4" ${appState.galleryFilterInformant === 'G4' ? 'selected' : ''}>G4</option>
-                <option value="G5" ${appState.galleryFilterInformant === 'G5' ? 'selected' : ''}>G5</option>
-                <option value="G6" ${appState.galleryFilterInformant === 'G6' ? 'selected' : ''}>G6</option>
-                <option value="D-S" ${appState.galleryFilterInformant === 'D-S' ? 'selected' : ''}>Sekolah (D-S)</option>
+                <option value="KS" ${appState.galleryFilterInformant === 'KS' ? 'selected' : ''}>KS (Kepala Sekolah)</option>
+                <option value="G4" ${appState.galleryFilterInformant === 'G4' ? 'selected' : ''}>G4 (Guru Kelas IV)</option>
+                <option value="G5" ${appState.galleryFilterInformant === 'G5' ? 'selected' : ''}>G5 (Guru Kelas V)</option>
+                <option value="G6" ${appState.galleryFilterInformant === 'G6' ? 'selected' : ''}>G6 (Guru Kelas VI)</option>
+                <option value="D-S" ${appState.galleryFilterInformant === 'D-S' ? 'selected' : ''}>D-S (Sekolah)</option>
               </select>
+
               <select
-                onchange="appState.galleryFilterType=this.value; renderApp();"
+                onchange="appState.galleryFilterType = this.value; renderApp();"
                 class="cursor-pointer px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white"
               >
                 <option value="ALL" ${appState.galleryFilterType === 'ALL' ? 'selected' : ''}>Semua Jenis Data</option>
@@ -3000,31 +3159,43 @@
           </div>
 
           ${photos.length === 0 ? `
-            <div class="bg-white rounded-2xl p-10 border border-slate-200/80 text-center text-sm text-slate-500">
-              Belum ada foto bukti yang sesuai dengan filter.
+            <div class="text-center py-12 bg-[#F4F6F9] rounded-2xl border border-dashed border-slate-300">
+              <p class="text-sm font-semibold text-slate-600">Belum ada foto bukti pada filter ini.</p>
+              <p class="text-xs text-slate-400 mt-1">Foto yang diunggah pada formulir dokumentasi atau observasi akan otomatis tampil di sini.</p>
             </div>
           ` : `
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
-              ${photos.map(p => `
-                <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs flex flex-col">
-                  <div onclick="openFilePreviewModal('${p.id}')" class="cursor-pointer aspect-square bg-slate-100 overflow-hidden relative group">
-                    <img src="${p.dataUrl}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-200" />
+              ${photos.map(f => `
+                <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
+                  <div onclick="openFilePreviewModal('${f.id}')" class="cursor-pointer aspect-square bg-slate-200 overflow-hidden relative group">
+                    <img src="${f.dataUrl}" alt="${escapeHtml(f.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-200" />
                     <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#073B70]/90 text-white text-[10px] font-bold">
-                      ${escapeHtml(p.informant)} #${p.indicatorNo}
+                      ${escapeHtml(f.informant)} • #${f.indicatorNo}
                     </span>
                   </div>
-                  <div class="p-3 flex-1 flex flex-col justify-between gap-2">
-                    <p class="text-xs font-bold text-slate-800 truncate" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</p>
-                    <div class="flex items-center gap-1.5">
+                  <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
+                    <div>
+                      <p class="text-xs font-bold text-slate-800 truncate" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</p>
+                      <p class="text-[10px] text-slate-500 capitalize">${escapeHtml(f.dataType)} • ${formatBytes(f.size)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 pt-1">
                       <button
-                        onclick="downloadStoredFile('${p.id}')"
-                        class="cursor-pointer flex-1 py-1.5 px-2 rounded-lg bg-[#073B70] hover:bg-[#05294F] text-white text-[11px] font-bold transition"
+                        onclick="openFilePreviewModal('${f.id}')"
+                        class="cursor-pointer flex-1 py-1.5 rounded-lg bg-[#073B70] hover:bg-[#05294F] text-white text-[11px] font-semibold transition"
+                      >
+                        Lihat
+                      </button>
+                      <button
+                        onclick="downloadStoredFile('${f.id}')"
+                        class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-[#F58220] hover:bg-[#D96B0E] text-white text-[11px] font-semibold transition"
+                        title="Unduh"
                       >
                         Unduh
                       </button>
                       <button
-                        onclick="adminDeleteFile('${p.id}')"
-                        class="cursor-pointer py-1.5 px-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition"
+                        onclick="adminDeleteFile('${f.id}')"
+                        class="cursor-pointer px-2 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold transition"
+                        title="Hapus"
                       >
                         Hapus
                       </button>
@@ -3038,48 +3209,32 @@
       `;
     }
 
-    function adminDeleteFile(fileId) {
-      const file = appState.files[fileId];
-      if (!file) return;
-      showConfirmDialog({
-        title: 'Hapus File dari Basis Data?',
-        message: `File "${file.name}" akan dihapus permanen dan dilepaskan dari indikator #${file.indicatorNo} (${file.informant}).`,
-        confirmText: 'Ya, Hapus Permanen',
-        onConfirm: async () => {
-          const rec = appState.records[file.recordId];
-          if (rec && rec.items && rec.items[file.indicatorNo]) {
-            rec.items[file.indicatorNo].fileIds = (rec.items[file.indicatorNo].fileIds || []).filter(id => id !== fileId);
-            persistRecord(rec, false);
-          }
-          delete appState.files[fileId];
-          await dbDelete(STORE_FILES, fileId);
-          showToast('File berhasil dihapus.', 'info');
-          renderApp();
-        }
-      });
-    }
-
     // -----------------------------------------------------------------------
-    // 9D. ADMIN ARSIP DOKUMEN (WITH PDF PREVIEW)
+    // 9D. ADMIN ARSIP DOKUMEN
     // -----------------------------------------------------------------------
     function renderAdminArsipDokumen() {
       const docs = Object.values(appState.files).filter(f => {
         if (f.isImage) return false;
         if (appState.archiveFilterInformant !== 'ALL' && f.informant !== appState.archiveFilterInformant) return false;
-        if (appState.archiveFilterExt !== 'ALL' && f.ext !== appState.archiveFilterExt) return false;
+        if (appState.archiveFilterExt !== 'ALL') {
+          if (appState.archiveFilterExt === 'PDF' && f.ext !== 'PDF') return false;
+          if (appState.archiveFilterExt === 'WORD' && !['DOC', 'DOCX'].includes(f.ext)) return false;
+          if (appState.archiveFilterExt === 'EXCEL' && !['XLS', 'XLSX'].includes(f.ext)) return false;
+          if (appState.archiveFilterExt === 'PPT' && !['PPT', 'PPTX'].includes(f.ext)) return false;
+        }
         return true;
       });
 
       return `
-        <div class="space-y-4">
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-base font-extrabold text-[#073B70]">Arsip Dokumen Penelitian</h3>
-              <p class="text-xs text-slate-500">Total ditampilkan: ${docs.length} dokumen</p>
+              <p class="text-xs text-slate-500">Daftar dokumen PDF, Word, Excel, dan PowerPoint (${docs.length} dokumen).</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap gap-2">
               <select
-                onchange="appState.archiveFilterInformant=this.value; renderApp();"
+                onchange="appState.archiveFilterInformant = this.value; renderApp();"
                 class="cursor-pointer px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white"
               >
                 <option value="ALL" ${appState.archiveFilterInformant === 'ALL' ? 'selected' : ''}>Semua Informan</option>
@@ -3087,61 +3242,57 @@
                 <option value="G4" ${appState.archiveFilterInformant === 'G4' ? 'selected' : ''}>G4</option>
                 <option value="G5" ${appState.archiveFilterInformant === 'G5' ? 'selected' : ''}>G5</option>
                 <option value="G6" ${appState.archiveFilterInformant === 'G6' ? 'selected' : ''}>G6</option>
-                <option value="D-S" ${appState.archiveFilterInformant === 'D-S' ? 'selected' : ''}>Sekolah (D-S)</option>
+                <option value="D-S" ${appState.archiveFilterInformant === 'D-S' ? 'selected' : ''}>D-S</option>
               </select>
+
               <select
-                onchange="appState.archiveFilterExt=this.value; renderApp();"
+                onchange="appState.archiveFilterExt = this.value; renderApp();"
                 class="cursor-pointer px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white"
               >
-                <option value="ALL" ${appState.archiveFilterExt === 'ALL' ? 'selected' : ''}>Semua Format</option>
+                <option value="ALL" ${appState.archiveFilterExt === 'ALL' ? 'selected' : ''}>Semua Jenis Dokumen</option>
                 <option value="PDF" ${appState.archiveFilterExt === 'PDF' ? 'selected' : ''}>PDF</option>
-                <option value="DOC" ${appState.archiveFilterExt === 'DOC' ? 'selected' : ''}>DOC</option>
-                <option value="DOCX" ${appState.archiveFilterExt === 'DOCX' ? 'selected' : ''}>DOCX</option>
-                <option value="XLS" ${appState.archiveFilterExt === 'XLS' ? 'selected' : ''}>XLS</option>
-                <option value="XLSX" ${appState.archiveFilterExt === 'XLSX' ? 'selected' : ''}>XLSX</option>
-                <option value="PPT" ${appState.archiveFilterExt === 'PPT' ? 'selected' : ''}>PPT</option>
-                <option value="PPTX" ${appState.archiveFilterExt === 'PPTX' ? 'selected' : ''}>PPTX</option>
+                <option value="WORD" ${appState.archiveFilterExt === 'WORD' ? 'selected' : ''}>Word (DOC/DOCX)</option>
+                <option value="EXCEL" ${appState.archiveFilterExt === 'EXCEL' ? 'selected' : ''}>Excel (XLS/XLSX)</option>
+                <option value="PPT" ${appState.archiveFilterExt === 'PPT' ? 'selected' : ''}>PowerPoint (PPT/PPTX)</option>
               </select>
             </div>
           </div>
 
           ${docs.length === 0 ? `
-            <div class="bg-white rounded-2xl p-10 border border-slate-200/80 text-center text-sm text-slate-500">
-              Belum ada arsip dokumen yang sesuai dengan filter.
+            <div class="text-center py-12 bg-[#F4F6F9] rounded-2xl border border-dashed border-slate-300">
+              <p class="text-sm font-semibold text-slate-600">Belum ada dokumen arsip pada filter ini.</p>
             </div>
           ` : `
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs divide-y divide-slate-100">
-              ${docs.map(d => `
-                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-11 h-11 rounded-xl bg-[#073B70]/10 text-[#073B70] font-extrabold text-xs flex items-center justify-center shrink-0">
-                      ${escapeHtml(d.ext)}
+            <div class="space-y-2.5">
+              ${docs.map(f => `
+                <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
+                  <div class="flex items-center gap-3 min-w-0 flex-1">
+                    <div class="w-11 h-11 rounded-xl bg-[#073B70] text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                      ${escapeHtml(f.ext)}
                     </div>
                     <div class="min-w-0">
-                      <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(d.name)}</p>
-                      <p class="text-xs text-slate-500 mt-0.5">
-                        Informan: <strong>${escapeHtml(d.informant)}</strong> • ${escapeHtml(capitalize(d.dataType))} Indikator #${d.indicatorNo} • ${formatBytes(d.size)}
+                      <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(f.name)}</p>
+                      <p class="text-[11px] text-slate-500">
+                        Subjek: <strong>${escapeHtml(f.informant)}</strong> • ${escapeHtml(capitalize(f.dataType))} Indikator #${f.indicatorNo} • ${formatBytes(f.size)}
                       </p>
                     </div>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
-                    ${d.ext === 'PDF' ? `
-                      <button
-                        onclick="openFilePreviewModal('${d.id}')"
-                        class="cursor-pointer px-3 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition"
-                      >
-                        Pratinjau PDF
-                      </button>
-                    ` : ''}
                     <button
-                      onclick="downloadStoredFile('${d.id}')"
-                      class="cursor-pointer px-3 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition"
+                      onclick="openFilePreviewModal('${f.id}')"
+                      class="cursor-pointer px-3 py-1.5 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-semibold transition"
+                    >
+                      ${f.ext === 'PDF' ? 'Pratinjau PDF' : 'Detail'}
+                    </button>
+                    <button
+                      onclick="downloadStoredFile('${f.id}')"
+                      class="cursor-pointer px-3 py-1.5 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-semibold transition"
                     >
                       Unduh
                     </button>
                     <button
-                      onclick="adminDeleteFile('${d.id}')"
-                      class="cursor-pointer px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition"
+                      onclick="adminDeleteFile('${f.id}')"
+                      class="cursor-pointer px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold transition"
                     >
                       Hapus
                     </button>
@@ -3154,113 +3305,141 @@
       `;
     }
 
+    function adminDeleteFile(fileId) {
+      const file = appState.files[fileId];
+      if (!file) return;
+      showConfirmDialog({
+        title: 'Hapus File dari Arsip?',
+        message: `File "${file.name}" akan dihapus permanen dari arsip dan indikator terkait. Lanjutkan?`,
+        confirmText: 'Ya, Hapus Permanen',
+        onConfirm: async () => {
+          const rec = appState.records[file.recordId];
+          if (rec && rec.items && rec.items[file.indicatorNo]) {
+            rec.items[file.indicatorNo].fileIds = (rec.items[file.indicatorNo].fileIds || []).filter(id => id !== fileId);
+            persistRecord(rec, false);
+          }
+          delete appState.files[fileId];
+          await dbDelete(STORE_FILES, fileId);
+          showToast('File berhasil dihapus dari arsip.', 'info');
+          renderApp();
+        }
+      });
+    }
+
     // -----------------------------------------------------------------------
-    // 9E. ADMIN EKSPOR HASIL (WORD .DOCX & PDF FORMAL)
+    // 9E. ADMIN EKSPOR HASIL (WORD .DOCX & PDF)
     // -----------------------------------------------------------------------
     function renderAdminEksporHasil() {
-      const informantTargets = [
-        { code: 'KS', label: 'Kepala Sekolah (KS) — Wawancara & Dokumentasi' },
-        { code: 'G4', label: 'Guru Kelas IV (G4) — Wawancara, Dokumentasi & Observasi' },
-        { code: 'G5', label: 'Guru Kelas V (G5) — Wawancara, Dokumentasi & Observasi' },
-        { code: 'G6', label: 'Guru Kelas VI (G6) — Wawancara, Dokumentasi & Observasi' },
-        { code: 'D-S', label: 'Sekolah (D-S) — Dokumentasi Sekolah' }
-      ];
-
+      const codes = ['KS', 'G4', 'G5', 'G6', 'D-S'];
       return `
         <div class="space-y-5">
-          <!-- 1. Ekspor Per Informan & Seluruh Informan -->
+          <!-- Ekspor Seluruh Informan & Per Jenis -->
           <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
             <div>
-              <h3 class="text-base font-extrabold text-[#073B70]">1. Ekspor Laporan Lengkap Per Informan &amp; Seluruh Informan</h3>
-              <p class="text-xs text-slate-500 mt-1">
-                Susunan: Halaman Identitas Informan, A. Hasil Wawancara, B. Hasil Dokumentasi, dan C. Hasil Observasi (khusus guru, dengan ruang kosong Hasil Pengamatan).
+              <h3 class="text-base font-extrabold text-[#073B70]">Ekspor Gabungan &amp; Berdasarkan Jenis Instrumen</h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Format dokumen resmi siap cetak dalam Word (.docx) dan PDF lengkap dengan lampiran foto proporsional dan ruang kosong Hasil Pengamatan observasi.
               </p>
             </div>
 
-            <div class="divide-y divide-slate-100 border border-slate-200/80 rounded-2xl overflow-hidden">
-              ${informantTargets.map(t => `
-                <div class="p-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <span class="px-2 py-0.5 rounded bg-[#073B70]/10 text-[#073B70] text-xs font-extrabold">${escapeHtml(t.code)}</span>
-                    <p class="text-sm font-bold text-slate-800 mt-1">${escapeHtml(t.label)}</p>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button
-                      onclick="runExport({ scope: 'informant', informant: '${t.code}', format: 'docx' })"
-                      class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition"
-                    >
-                      Word (.docx)
-                    </button>
-                    <button
-                      onclick="runExport({ scope: 'informant', informant: '${t.code}', format: 'pdf' })"
-                      class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition"
-                    >
-                      PDF (.pdf)
-                    </button>
-                  </div>
-                </div>
-              `).join('')}
-
-              <!-- Seluruh Informan -->
-              <div class="p-4 bg-[#F4F6F9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200/80 flex flex-col justify-between gap-3">
                 <div>
-                  <span class="px-2 py-0.5 rounded bg-[#F58220] text-white text-xs font-extrabold">LENGKAP</span>
-                  <p class="text-sm font-extrabold text-[#073B70] mt-1">Ekspor Seluruh Informan (KS, G4, G5, G6, D-S)</p>
+                  <span class="text-xs font-extrabold text-[#073B70]">1. Ekspor Seluruh Informan (Lengkap)</span>
+                  <p class="text-xs text-slate-500 mt-1">Menggabungkan KS, G4, G5, G6, dan D-S (Wawancara, Dokumentasi, dan Observasi).</p>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button
-                    onclick="runExport({ scope: 'all', format: 'docx' })"
-                    class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition"
-                  >
+                <div class="flex gap-2">
+                  <button onclick="runExport({ scope: 'all', format: 'docx' })" class="cursor-pointer flex-1 py-2.5 px-3 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition">
                     Word (.docx)
                   </button>
-                  <button
-                    onclick="runExport({ scope: 'all', format: 'pdf' })"
-                    class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition"
-                  >
-                    PDF (.pdf)
+                  <button onclick="runExport({ scope: 'all', format: 'pdf' })" class="cursor-pointer flex-1 py-2.5 px-3 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition">
+                    PDF
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200/80 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-xs font-extrabold text-[#073B70]">2. Ekspor Khusus Wawancara</span>
+                  <p class="text-xs text-slate-500 mt-1">Seluruh hasil wawancara KS (14 soal) dan G4, G5, G6 (13 soal).</p>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="runExport({ scope: 'type', type: 'wawancara', format: 'docx' })" class="cursor-pointer flex-1 py-2.5 px-3 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition">
+                    Word (.docx)
+                  </button>
+                  <button onclick="runExport({ scope: 'type', type: 'wawancara', format: 'pdf' })" class="cursor-pointer flex-1 py-2.5 px-3 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition">
+                    PDF
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200/80 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-xs font-extrabold text-[#073B70]">3. Ekspor Khusus Dokumentasi</span>
+                  <p class="text-xs text-slate-500 mt-1">Seluruh 18 indikator dokumentasi (D-KS, D-G4, D-G5, D-G6, D-S) beserta foto.</p>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="runExport({ scope: 'type', type: 'dokumentasi', format: 'docx' })" class="cursor-pointer flex-1 py-2.5 px-3 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition">
+                    Word (.docx)
+                  </button>
+                  <button onclick="runExport({ scope: 'type', type: 'dokumentasi', format: 'pdf' })" class="cursor-pointer flex-1 py-2.5 px-3 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition">
+                    PDF
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200/80 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-xs font-extrabold text-[#073B70]">4. Ekspor Khusus Observasi (G4, G5, G6)</span>
+                  <p class="text-xs text-slate-500 mt-1">11 indikator observasi dengan kolom Hasil Pengamatan kosong untuk diisi manual.</p>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="runExport({ scope: 'type', type: 'observasi', format: 'docx' })" class="cursor-pointer flex-1 py-2.5 px-3 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition">
+                    Word (.docx)
+                  </button>
+                  <button onclick="runExport({ scope: 'type', type: 'observasi', format: 'pdf' })" class="cursor-pointer flex-1 py-2.5 px-3 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition">
+                    PDF
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 2. Ekspor Berdasarkan Jenis Pengumpulan Data -->
+          <!-- Ekspor Per Informan -->
           <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-2xs space-y-4">
             <div>
-              <h3 class="text-base font-extrabold text-[#073B70]">2. Ekspor Berdasarkan Jenis Pengumpulan Data</h3>
-              <p class="text-xs text-slate-500 mt-1">
-                Unduh kompilasi khusus Wawancara, Dokumentasi, atau Observasi dalam format Word (.docx) dan PDF.
+              <h3 class="text-base font-extrabold text-[#073B70]">Ekspor Per Informan / Kelompok</h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Susunan: Halaman Identitas Informan, A. Hasil Wawancara, B. Hasil Dokumentasi, dan C. Hasil Observasi (khusus guru G4, G5, G6).
               </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="p-4 rounded-2xl border border-slate-200 space-y-3">
-                <h4 class="text-sm font-extrabold text-[#073B70]">Ekspor Wawancara</h4>
-                <p class="text-xs text-slate-500">Seluruh hasil wawancara dari semua informan yaitu KS, G4, G5, dan G6.</p>
-                <div class="flex items-center gap-2">
-                  <button onclick="runExport({ scope: 'type', type: 'wawancara', format: 'docx' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold">Word</button>
-                  <button onclick="runExport({ scope: 'type', type: 'wawancara', format: 'pdf' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold">PDF</button>
-                </div>
-              </div>
-
-              <div class="p-4 rounded-2xl border border-slate-200 space-y-3">
-                <h4 class="text-sm font-extrabold text-[#F58220]">Ekspor Dokumentasi</h4>
-                <p class="text-xs text-slate-500">Seluruh hasil dokumentasi D-KS, D-G4, D-G5, D-G6, dan D-S.</p>
-                <div class="flex items-center gap-2">
-                  <button onclick="runExport({ scope: 'type', type: 'dokumentasi', format: 'docx' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold">Word</button>
-                  <button onclick="runExport({ scope: 'type', type: 'dokumentasi', format: 'pdf' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold">PDF</button>
-                </div>
-              </div>
-
-              <div class="p-4 rounded-2xl border border-slate-200 space-y-3">
-                <h4 class="text-sm font-extrabold text-emerald-700">Ekspor Observasi</h4>
-                <p class="text-xs text-slate-500">Seluruh hasil observasi O-G4, O-G5, dan O-G6 (+ ruang Hasil Pengamatan).</p>
-                <div class="flex items-center gap-2">
-                  <button onclick="runExport({ scope: 'type', type: 'observasi', format: 'docx' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold">Word</button>
-                  <button onclick="runExport({ scope: 'type', type: 'observasi', format: 'pdf' })" class="cursor-pointer flex-1 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold">PDF</button>
-                </div>
-              </div>
+            <div class="space-y-2.5">
+              ${codes.map(code => {
+                const inf = INFORMANTS[code];
+                return `
+                  <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60">
+                    <div>
+                      <p class="text-sm font-bold text-slate-900">${escapeHtml(inf.shortLabel)}</p>
+                      <p class="text-xs text-slate-500">${escapeHtml(inf.description)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button
+                        onclick="runExport({ scope: 'informant', informant: '${code}', format: 'docx' })"
+                        class="cursor-pointer px-4 py-2 rounded-xl bg-[#073B70] hover:bg-[#05294F] text-white text-xs font-bold transition"
+                      >
+                        Unduh Word (.docx)
+                      </button>
+                      <button
+                        onclick="runExport({ scope: 'informant', informant: '${code}', format: 'pdf' })"
+                        class="cursor-pointer px-4 py-2 rounded-xl bg-[#F58220] hover:bg-[#D96B0E] text-white text-xs font-bold transition"
+                      >
+                        Unduh PDF
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
         </div>
@@ -3268,19 +3447,8 @@
     }
 
     /*************************************************************************
-     * 10. WORD (.DOCX) & PDF EXPORT GENERATORS
+     * 10. WORD (.DOCX) & PDF FORMAL EXPORT GENERATORS + IMAGE HELPERS
      *************************************************************************/
-    function dataUrlToUint8Array(dataUrl) {
-      const base64 = dataUrl.split(',')[1];
-      const binary = atob(base64);
-      const len = binary.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) {
-        bytes[i] = binary.charCodeAt(i);
-      }
-      return bytes;
-    }
-
     function getImageDimensions(dataUrl) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -3288,6 +3456,17 @@
         img.onerror = () => resolve({ width: 400, height: 300 });
         img.src = dataUrl;
       });
+    }
+
+    function dataUrlToUint8Array(dataUrl) {
+      const base64 = dataUrl.split(',')[1] || '';
+      const binaryString = atob(base64);
+      const len = binaryString.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+      }
+      return bytes;
     }
 
     async function runExport({ scope, informant = null, type = null, format = 'docx' }) {
